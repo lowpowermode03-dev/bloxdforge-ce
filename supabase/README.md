@@ -31,10 +31,7 @@ Copy `.env.example` to `.env.local` and fill in:
 On Vercel, add the same variables under
 **Project → Settings → Environment Variables** and redeploy.
 
-Workshop publishing uses Supabase email magic links. Enable the Email provider
-in **Authentication → Providers**, and add
-`https://planet-bloxd.vercel.app/studio/workshop` to
-**Authentication → URL Configuration → Redirect URLs**.
+Workshop accounts use the app's email/password sign-in and registration UI backed by Supabase Auth. Enable the Email provider in **Authentication → Providers**, and add `https://planet-bloxd.vercel.app/**` to **Authentication → URL Configuration → Redirect URLs** for account confirmation and password reset links. Password sign-in itself returns directly to the Workshop.
 
 ## 3. Verify
 
