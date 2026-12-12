@@ -52,7 +52,7 @@ const FileTreeItem = ({ node, level, onRemoveAsset }: { node: TreeNode, level: n
         <button 
           onClick={(e) => { e.stopPropagation(); onRemoveAsset(node.path); }}
           aria-label={`Remove ${node.name}`}
-          className="bf-press opacity-0 group-hover:opacity-100 focus-visible:opacity-100 p-1 text-text-subtle hover:text-red-300 hover:bg-red-500/10 rounded-md transition-colors duration-150 shrink-0"
+          className="pb-press opacity-0 group-hover:opacity-100 focus-visible:opacity-100 p-1 text-text-subtle hover:text-red-300 hover:bg-red-500/10 rounded-md transition-colors duration-150 shrink-0"
         >
           <Trash2 size={12} />
         </button>

@@ -128,7 +128,7 @@ export default function DraggableWindow({ title, initialX = 100, initialY = 100,
           </button>
         </div>
       </div>
-      <div className={clsx("overflow-y-auto custom-scrollbar bg-[#0a0a0a]", contentClassName || "p-4 max-h-[350px]")}>
+      <div className={clsx("overflow-y-auto custom-scrollbar bg-[#050510]", contentClassName || "p-4 max-h-[350px]")}>
         {children}
       </div>
     </div>

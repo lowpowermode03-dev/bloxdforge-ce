@@ -138,7 +138,7 @@ const CodeBlock = ({ inline, className, children, ...props }: any) => {
   };
   if (!inline && match) {
     return (
-      <div className="relative group/code rounded-xl overflow-hidden border border-surface-border my-4 bg-[#0a0a0a] shadow-sm not-italic text-left font-sans">
+      <div className="relative group/code rounded-xl overflow-hidden border border-surface-border my-4 bg-[#050510] shadow-sm not-italic text-left font-sans">
         <div className="flex items-center justify-between px-3 py-1.5 bg-background border-b border-surface-border">
           <div className="flex items-center gap-2">
             <Terminal size={12} className="text-text-subtle" />
@@ -287,8 +287,8 @@ const markdownComponents = {
 export default function WorldToolsClient() {
   const isMobile = useMediaQuery("(max-width: 768px)");
   interface ScriptTab { id: string; name: string; code: string; modified?: boolean; }
-  const TABS_KEY = 'bloxdforge_script_tabs';
-  const STARTER_CODE = "api.sendMessage(myId, 'Hello from BloxdForge');\n";
+  const TABS_KEY = 'planetbloxd_script_tabs';
+  const STARTER_CODE = "api.sendMessage(myId, 'Hello from PlanetBloxd');\n";
   const [tabs, setTabs] = useState<ScriptTab[]>([]);
   const [activeTabId, setActiveTabId] = useState<string | null>(null);
   const tabsRef = useRef<ScriptTab[]>([]);
@@ -317,7 +317,7 @@ export default function WorldToolsClient() {
         }
       }
     } catch {}
-    const legacy = localStorage.getItem("bloxdforge_current_script");
+    const legacy = localStorage.getItem("planetbloxd_current_script");
     const firstTab: ScriptTab = { id: 'tab-1', name: 'Script 1', code: legacy || STARTER_CODE };
     setTabs([firstTab]);
     setActiveTabId(firstTab.id);
@@ -383,7 +383,7 @@ export default function WorldToolsClient() {
     const refresh = () => {
       setCustomModels(loadCustomModels());
       try {
-        setHasCustomKey(Boolean(localStorage.getItem("bloxdforge_nvidia_key")?.trim()));
+        setHasCustomKey(Boolean(localStorage.getItem("planetbloxd_nvidia_key")?.trim()));
       } catch {
         setHasCustomKey(false);
       }
@@ -392,9 +392,9 @@ export default function WorldToolsClient() {
     const onCustom = () => setCustomModels(loadCustomModels());
     const onStorage = (e: StorageEvent) => {
       if (e.key === CUSTOM_MODELS_KEY || e.key === null) setCustomModels(loadCustomModels());
-      if (e.key === "bloxdforge_nvidia_key" || e.key === null) {
+      if (e.key === "planetbloxd_nvidia_key" || e.key === null) {
         try {
-          setHasCustomKey(Boolean(localStorage.getItem("bloxdforge_nvidia_key")?.trim()));
+          setHasCustomKey(Boolean(localStorage.getItem("planetbloxd_nvidia_key")?.trim()));
         } catch {
           setHasCustomKey(false);
         }
@@ -413,7 +413,7 @@ export default function WorldToolsClient() {
   const allChatModels = useMemo(() => [...AI_MODELS, ...availableCustomModels], [availableCustomModels]);
   const getChatModelLabel = useCallback((modelId: string) => {
     const builtIn = AI_MODELS.find(m => m.id === modelId);
-    if (builtIn) return `BloxdForge ${builtIn.name}`;
+    if (builtIn) return `PlanetBloxd ${builtIn.name}`;
     const custom = availableCustomModels.find(m => m.id === modelId);
     if (custom) return custom.name;
     return "AI";
@@ -661,8 +661,8 @@ export default function WorldToolsClient() {
   }, []);
   const handleEditorDidMount: OnMount = (editor, monacoInstance) => {
     editorRef.current = editor as unknown as MonacoEditor;
-    monacoInstance.editor.defineTheme('bloxd-dark', { base: 'vs-dark', inherit: true, rules: [], colors: { 'editor.background': '#141313' } });
-    monacoInstance.editor.setTheme('bloxd-dark');
+    monacoInstance.editor.defineTheme('planetbloxd-dark', { base: 'vs-dark', inherit: true, rules: [], colors: { 'editor.background': '#050510' } });
+    monacoInstance.editor.setTheme('planetbloxd-dark');
     const completionProvider = monacoInstance.languages.registerCompletionItemProvider('javascript', {
         triggerCharacters: ["'", '"', '.'],
         provideCompletionItems: (model, position) => {
@@ -1372,7 +1372,7 @@ export default function WorldToolsClient() {
     if (!isMobile) return null;
     if (mobileSelectedItem) {
       return (
-        <div className="fixed inset-0 z-50 bg-[#0a0a0a] flex flex-col animate-in slide-in-from-right-10 duration-200">
+        <div className="fixed inset-0 z-50 bg-[#050510] flex flex-col animate-in slide-in-from-right-10 duration-200">
           <div className="flex items-center gap-3 p-4 border-b border-surface-border bg-background sticky top-0 z-10">
             <button onClick={() => setMobileSelectedItem(null)} className="p-2 -ml-2 text-text-muted hover:text-white"><ArrowLeft size={20} /></button>
             <h2 className="font-bold text-white truncate flex-1">{mobileSelectedItem.title}</h2>
@@ -1419,7 +1419,7 @@ export default function WorldToolsClient() {
     if (mobileFilter !== 'all') filtered = filtered.filter(item => item.type === mobileFilter);
     if (debouncedQuery) filtered = fuzzySearch(filtered, debouncedQuery, ['title', 'tag', 'description']);
     return (
-      <div className="h-full flex flex-col bg-[#0a0a0a]">
+      <div className="h-full flex flex-col bg-[#050510]">
         <div className="p-4 space-y-4 bg-background border-b border-surface-border">
           <div className="flex items-center justify-between">
             <h1 className="text-xl font-bold text-white">Blogs &amp; Guides</h1>
@@ -1431,7 +1431,7 @@ export default function WorldToolsClient() {
           </div>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
-            <input type="text" placeholder="Search..." className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors" value={mobileSearchQuery} onChange={(e) => setMobileSearchQuery(e.target.value)} />
+            <input type="text" placeholder="Search..." className="w-full bg-[#050510] border border-surface-border rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors" value={mobileSearchQuery} onChange={(e) => setMobileSearchQuery(e.target.value)} />
           </div>
         </div>
         <div className="flex-1 overflow-y-auto custom-scrollbar p-4">
@@ -1465,7 +1465,7 @@ export default function WorldToolsClient() {
   }, [isMobile, wikiData, mobileSearchQuery, debouncedQuery, mobileFilter, mobileSelectedItem]);
   if (isMobile && mobileContent) return mobileContent;
   return (
-    <div className="flex h-full w-full bg-[#0a0a0a] overflow-hidden relative">
+    <div className="flex h-full w-full bg-[#050510] overflow-hidden relative">
       <div className="flex-1 flex flex-col h-full bg-background transition-all duration-300 min-w-0">
         <div className="flex items-center justify-between p-3 border-b border-surface-border bg-background">
           <div className="flex items-center gap-2 text-primary font-bold"><Code2 size={20} /><span>Script Editor</span></div>
@@ -1563,7 +1563,7 @@ export default function WorldToolsClient() {
             </div>
           </div>
           {isProblemsOpen && (
-            <div className="flex-1 overflow-y-auto p-0 custom-scrollbar bg-[#0a0a0a]">
+            <div className="flex-1 overflow-y-auto p-0 custom-scrollbar bg-[#050510]">
               {lintErrors.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-text-subtle opacity-60 gap-2">
                   <CheckCircle size={24} className="text-green-500" />
@@ -1589,7 +1589,7 @@ export default function WorldToolsClient() {
         </div>
       </div>
       <div className={clsx(
-        "flex flex-col bg-[#0a0a0a] border-l border-surface-border shadow-2xl transition-[width] duration-300 ease-in-out shrink-0 overflow-hidden",
+        "flex flex-col bg-[#050510] border-l border-surface-border shadow-2xl transition-[width] duration-300 ease-in-out shrink-0 overflow-hidden",
         isChatOpen ? "w-[420px]" : "w-0"
       )}>
         <div
@@ -1656,7 +1656,7 @@ export default function WorldToolsClient() {
             </div>
           </div>
           {showHistory ? (
-            <div className="flex-1 overflow-y-auto bg-[#0a0a0a] p-4 flex flex-col gap-2 custom-scrollbar animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex-1 overflow-y-auto bg-[#050510] p-4 flex flex-col gap-2 custom-scrollbar animate-in fade-in zoom-in-95 duration-200">
               <div className="flex items-center justify-between mb-4 px-1">
                 <h2 className="text-sm font-semibold text-foreground">Chat History</h2>
               </div>
@@ -1678,7 +1678,7 @@ export default function WorldToolsClient() {
               )}
             </div>
           ) : (
-            <div ref={chatContainerRef} className="flex-1 overflow-y-auto custom-scrollbar bg-[#0a0a0a]">
+            <div ref={chatContainerRef} className="flex-1 overflow-y-auto custom-scrollbar bg-[#050510]">
               {messages.length === 0 && (
                 <div className="h-full flex flex-col justify-center px-6 pb-12">
                   <h3 className="text-base font-medium text-foreground mb-2">How can I help you?</h3>
@@ -1815,7 +1815,7 @@ export default function WorldToolsClient() {
                                   </button>
                                   {retryDropdownOpenId === idx && (
                                     <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-1 w-52 max-h-72 overflow-y-auto custom-scrollbar bg-background border border-surface-border rounded-lg shadow-xl overflow-hidden z-20 animate-in fade-in zoom-in-95">
-                                      <div className="px-3 py-1.5 text-[10px] uppercase text-text-subtle border-b border-surface-border bg-[#0a0a0a] tracking-wider font-bold">Try with...</div>
+                                      <div className="px-3 py-1.5 text-[10px] uppercase text-text-subtle border-b border-surface-border bg-[#050510] tracking-wider font-bold">Try with...</div>
                                       <div className="p-1">
                                         {AI_MODELS.map((m: typeof AI_MODELS[number]) => (
                                           <button 
@@ -1823,7 +1823,7 @@ export default function WorldToolsClient() {
                                             onClick={() => handleTryAgain(m.id, idx)} 
                                             className="w-full text-left px-3 py-1.5 text-[11px] hover:bg-surface-hover hover:text-foreground rounded transition-colors"
                                           >
-                                            BloxdForge {m.name}
+                                            PlanetBloxd {m.name}
                                           </button>
                                         ))}
                                         {availableCustomModels.length > 0 && (
@@ -1874,7 +1874,7 @@ export default function WorldToolsClient() {
             </div>
           )}
           <div className="bg-background border-t border-surface-border p-4 shrink-0 z-10">
-            <div className="relative bg-[#0a0a0a] border border-surface-border rounded-xl focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/50 transition-all flex flex-col shadow-sm">
+            <div className="relative bg-[#050510] border border-surface-border rounded-xl focus-within:border-primary/50 focus-within:ring-1 focus-within:ring-primary/50 transition-all flex flex-col shadow-sm">
               <div className="absolute right-2 top-2 z-10 group">
                 <svg width="24" height="24" viewBox="0 0 24 24" className="h-6 w-6 rounded-full border border-surface-border bg-background">
                   <circle cx="12" cy="12" r="10" className="fill-surface-border" />
@@ -1960,7 +1960,7 @@ export default function WorldToolsClient() {
                     </button>
                     {modelMenuOpen && (
                       <div className="absolute left-0 bottom-full mb-2 w-64 max-h-80 overflow-y-auto custom-scrollbar bg-background border border-surface-border rounded-lg shadow-2xl overflow-hidden z-50 animate-in fade-in zoom-in-95">
-                        <div className="px-3 py-2 text-[10px] uppercase font-bold text-text-subtle border-b border-surface-border bg-[#0a0a0a] tracking-wider">Select Model</div>
+                        <div className="px-3 py-2 text-[10px] uppercase font-bold text-text-subtle border-b border-surface-border bg-[#050510] tracking-wider">Select Model</div>
                         <div className="p-1">
                           {AI_MODELS.map((m: typeof AI_MODELS[number]) => (
                             <button 
@@ -1969,7 +1969,7 @@ export default function WorldToolsClient() {
                               title={m.id}
                               className={`w-full text-left px-3 py-2 text-xs rounded-md transition-colors ${selectedModel === m.id ? 'bg-primary/10 text-primary font-medium' : 'text-text-muted hover:bg-surface hover:text-foreground'}`}
                             >
-                              BloxdForge {m.name}
+                              PlanetBloxd {m.name}
                             </button>
                           ))}
                           {availableCustomModels.length > 0 && (
@@ -2002,7 +2002,7 @@ export default function WorldToolsClient() {
                     </button>
                     {toneMenuOpen && (
                       <div className="absolute left-0 bottom-full mb-2 w-44 bg-background border border-surface-border rounded-lg shadow-2xl overflow-hidden z-50 animate-in fade-in zoom-in-95">
-                        <div className="px-3 py-2 text-[10px] uppercase font-bold text-text-subtle border-b border-surface-border bg-[#0a0a0a] tracking-wider">Response Tone</div>
+                        <div className="px-3 py-2 text-[10px] uppercase font-bold text-text-subtle border-b border-surface-border bg-[#050510] tracking-wider">Response Tone</div>
                         <div className="p-1">
                           {AI_TONES.map((tone: typeof AI_TONES[number]) => (
                             <button

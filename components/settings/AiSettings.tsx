@@ -29,8 +29,8 @@ import {
   formatTps,
   isBatchModelId,
 } from '@/lib/openrouter-catalog';
-const MAX_RECURSION_KEY = 'bloxdforge_ai_max_recursion_depth';
-const MAX_REPEATED_TOOLS_KEY = 'bloxdforge_ai_max_repeated_tool_calls';
+const MAX_RECURSION_KEY = 'planetbloxd_ai_max_recursion_depth';
+const MAX_REPEATED_TOOLS_KEY = 'planetbloxd_ai_max_repeated_tool_calls';
 const BROWSER_PAGE_SIZE = 60;
 const parseSetting = (value: string | null, fallback: number) => {
   const parsed = Number.parseInt(value || '', 10);
@@ -217,7 +217,7 @@ function CustomModelsManager({ hasKey }: { hasKey: boolean }) {
       {customModels.length > 0 && (
         <ul className="divide-y divide-surface-border border border-surface-border rounded-xl overflow-hidden">
           {customModels.map(m => (
-            <li key={m.id} className="flex items-center gap-3 bg-[#0a0a0a] px-3 py-2.5">
+            <li key={m.id} className="flex items-center gap-3 bg-[#050510] px-3 py-2.5">
               <div className="p-2 bg-surface-hover rounded-xl text-text-muted shrink-0">
                 <ModelIcon src={m.iconUrl} alt={m.name} size={20} />
               </div>
@@ -253,13 +253,13 @@ function CustomModelsManager({ hasKey }: { hasKey: boolean }) {
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder="Search all OpenRouter models…"
-                className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-primary placeholder:text-text-subtle"
+                className="w-full bg-[#050510] border border-surface-border rounded-lg pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-primary placeholder:text-text-subtle"
               />
             </div>
             <select
               value={sort}
               onChange={e => setSort(e.target.value as CatalogSort)}
-              className="bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-gray-300 focus:outline-none focus:border-primary"
+              className="bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-gray-300 focus:outline-none focus:border-primary"
               aria-label="Sort models"
             >
               {(Object.keys(SORT_LABELS) as CatalogSort[]).map(k => (
@@ -291,7 +291,7 @@ function CustomModelsManager({ hasKey }: { hasKey: boolean }) {
                 {visible.map(entry => {
                   const isAdded = customIds.has(entry.id);
                   return (
-                    <li key={entry.id} className="flex items-center gap-3 bg-[#0a0a0a] px-3 py-2">
+                    <li key={entry.id} className="flex items-center gap-3 bg-[#050510] px-3 py-2">
                       <ModelIcon src={entry.iconUrl} fallbackSrc={entry.iconFallbackUrl} alt={entry.name} size={20} />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm text-foreground truncate">{entry.name}</p>
@@ -311,7 +311,7 @@ function CustomModelsManager({ hasKey }: { hasKey: boolean }) {
                   );
                 })}
                 {visibleCount < filtered.length && (
-                  <li aria-hidden="true" ref={sentinelRef} className="h-px bg-[#0a0a0a]" style={{ borderTopWidth: 0 }} />
+                  <li aria-hidden="true" ref={sentinelRef} className="h-px bg-[#050510]" style={{ borderTopWidth: 0 }} />
                 )}
               </ul>
               {filtered.length === 0 && (
@@ -330,7 +330,7 @@ function CustomModelsManager({ hasKey }: { hasKey: boolean }) {
                 }
               }}
               placeholder="Or paste a model ID (author/model:variant)"
-              className="flex-1 bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-primary placeholder:text-text-subtle placeholder:font-sans"
+              className="flex-1 bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-primary placeholder:text-text-subtle placeholder:font-sans"
             />
             <button
               onClick={handleAddManual}
@@ -350,24 +350,24 @@ export default function AiSettings() {
   const [maxRecursionDepth, setMaxRecursionDepth] = useState(5);
   const [maxRepeatedToolCalls, setMaxRepeatedToolCalls] = useState(3);
   useEffect(() => {
-    const savedKey = localStorage.getItem("bloxdforge_nvidia_key");
+    const savedKey = localStorage.getItem("planetbloxd_nvidia_key");
     if (savedKey) setApiKey(savedKey);
     setMaxRecursionDepth(parseSetting(localStorage.getItem(MAX_RECURSION_KEY), 5));
     setMaxRepeatedToolCalls(parseSetting(localStorage.getItem(MAX_REPEATED_TOOLS_KEY), 3));
   }, []);
   const saveApiKey = () => {
-    localStorage.setItem("bloxdforge_nvidia_key", apiKey);
+    localStorage.setItem("planetbloxd_nvidia_key", apiKey);
     try {
-      window.dispatchEvent(new StorageEvent('storage', { key: 'bloxdforge_nvidia_key' }));
+      window.dispatchEvent(new StorageEvent('storage', { key: 'planetbloxd_nvidia_key' }));
     } catch {
     }
     toast.success("API Key saved securely.");
   };
   const clearApiKey = () => {
-    localStorage.removeItem("bloxdforge_nvidia_key");
+    localStorage.removeItem("planetbloxd_nvidia_key");
     setApiKey('');
     try {
-      window.dispatchEvent(new StorageEvent('storage', { key: 'bloxdforge_nvidia_key' }));
+      window.dispatchEvent(new StorageEvent('storage', { key: 'planetbloxd_nvidia_key' }));
     } catch {
     }
     toast.success("API Key removed.");
@@ -398,7 +398,7 @@ export default function AiSettings() {
               placeholder="sk-or-..."
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
-              className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg pl-3 pr-14 py-2.5 text-sm text-white focus:outline-none focus:border-primary placeholder:text-text-subtle font-mono"
+              className="w-full bg-[#050510] border border-surface-border rounded-lg pl-3 pr-14 py-2.5 text-sm text-white focus:outline-none focus:border-primary placeholder:text-text-subtle font-mono"
             />
             <button
               onClick={() => setApiKeyVisible(!apiKeyVisible)}
@@ -442,7 +442,7 @@ export default function AiSettings() {
               min={0}
               value={maxRecursionDepth}
               onChange={(e) => setMaxRecursionDepth(Number.parseInt(e.target.value || '0', 10))}
-              className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+              className="w-full bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
             />
           </label>
           <label className="space-y-1.5">
@@ -452,7 +452,7 @@ export default function AiSettings() {
               min={0}
               value={maxRepeatedToolCalls}
               onChange={(e) => setMaxRepeatedToolCalls(Number.parseInt(e.target.value || '0', 10))}
-              className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+              className="w-full bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
             />
           </label>
         </div>

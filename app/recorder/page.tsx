@@ -63,7 +63,7 @@ export default function RecorderPage() {
     setIsRecording(false);
   };
   return (
-    <div className="fixed inset-0 bg-[#0a0a0a] flex flex-col p-4">
+    <div className="fixed inset-0 bg-[#050510] flex flex-col p-4">
       <div className="bg-background border border-surface-border rounded-2xl p-5 w-full max-w-sm mx-auto">
         <div className="flex items-center gap-3 mb-5">
           <Video size={18} className={isRecording ? "text-red-400" : "text-text-subtle"} />

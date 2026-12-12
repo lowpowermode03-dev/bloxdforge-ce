@@ -150,7 +150,7 @@ export default function AiCodeAnimation({ isPaused }: { isPaused: boolean }) {
         </div>
         {phase === 'scanning' && (
           <div className="absolute inset-0 z-20 pointer-events-none">
-            <div className="w-full h-[2px] bg-primary/50 shadow-[0_0_20px_rgba(255,107,57,0.5)] animate-[scan_2s_ease-in-out_infinite]" />
+            <div className="w-full h-[2px] bg-primary/50 shadow-[0_0_20px_rgba(124,92,255,0.5)] animate-[scan_2s_ease-in-out_infinite]" />
             <div className="absolute inset-0 bg-primary/5 mix-blend-overlay" />
           </div>
         )}

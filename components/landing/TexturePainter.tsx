@@ -92,7 +92,7 @@ export default function TexturePainter({ isPaused }: { isPaused: boolean }) {
           <div 
             key={i} 
             className="w-4 h-4 sm:w-5 sm:h-5 transition-colors duration-100"
-            style={{ backgroundColor: color || '#141313' }}
+            style={{ backgroundColor: color || '#050510' }}
           />
         ))}
       </div>

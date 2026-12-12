@@ -18,9 +18,11 @@
 
 import { useEffect } from 'react';
 import { useSettingsStore } from '@/stores/useSettingsStore';
+import { migrateAllLegacyKeys } from '@/lib/legacy-storage';
 export default function SettingsManager() {
   const { disableAnimations, simpleUI } = useSettingsStore();
   useEffect(() => {
+    migrateAllLegacyKeys();
     const root = document.documentElement;
     if (disableAnimations) {
       root.setAttribute('data-animations', 'off');

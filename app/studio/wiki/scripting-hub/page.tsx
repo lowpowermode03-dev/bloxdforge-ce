@@ -28,12 +28,12 @@ export const metadata: Metadata = {
     'bloxd.io script guide',
   ],
   alternates: {
-    canonical: 'https://www.bloxdforge.com/studio/wiki/scripting-hub',
+    canonical: 'https://planet-bloxd.vercel.app/studio/wiki/scripting-hub',
   },
   openGraph: {
     title: 'Scripting Hub - Learn Bloxd.io Code Blocks API',
     description: 'Master Bloxd.io scripting with Code Blocks API tutorials and AI-assisted development tools.',
-    url: 'https://www.bloxdforge.com/studio/wiki/scripting-hub',
+    url: 'https://planet-bloxd.vercel.app/studio/wiki/scripting-hub',
     type: 'website',
   },
 };
@@ -49,7 +49,7 @@ const guides = [
 ];
 export default function ScriptingHub() {
   return (
-    <div className="flex-1 overflow-y-auto h-full bg-[#0a0a0a] scroll-smooth">
+    <div className="flex-1 overflow-y-auto h-full bg-[#050510] scroll-smooth">
       <div className="relative bg-background border-b border-surface-border">
         <div className="absolute inset-0 bg-linear-to-r from-green-500/5 to-cyan-500/5 opacity-50" />
         <div className="max-w-7xl mx-auto px-6 py-12 md:py-16 relative z-10">

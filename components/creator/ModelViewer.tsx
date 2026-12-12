@@ -92,7 +92,7 @@ export default function ModelViewer({ file }: ModelViewerProps) {
   }, [file]);
   if (isLoading) {
     return (
-      <div className="w-full h-full bg-[#0a0a0a] flex flex-col items-center justify-center text-text-subtle gap-3">
+      <div className="w-full h-full bg-[#050510] flex flex-col items-center justify-center text-text-subtle gap-3">
         <Loader2 className="animate-spin w-8 h-8 text-primary" data-force-animation="on" />
         <span className="text-xs font-mono">Parsing GLB...</span>
       </div>
@@ -100,7 +100,7 @@ export default function ModelViewer({ file }: ModelViewerProps) {
   }
   if (error) {
     return (
-      <div className="w-full h-full bg-[#0a0a0a] flex flex-col items-center justify-center text-red-400 gap-3">
+      <div className="w-full h-full bg-[#050510] flex flex-col items-center justify-center text-red-400 gap-3">
         <AlertTriangle className="w-8 h-8" />
         <span className="text-sm font-bold">Load Failed</span>
         <span className="text-xs text-text-subtle">{error}</span>
@@ -109,7 +109,7 @@ export default function ModelViewer({ file }: ModelViewerProps) {
   }
   if (!scene) return null;
   return (
-    <div className="w-full h-full bg-[#0a0a0a] relative">
+    <div className="w-full h-full bg-[#050510] relative">
       <Canvas shadows dpr={[1, 2]} camera={{ position: [5, 5, 5], fov: 50 }}>
         <color attach="background" args={['#151515']} />
         <ambientLight intensity={0.5} />

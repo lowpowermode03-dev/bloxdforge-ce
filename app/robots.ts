@@ -15,6 +15,7 @@
  */
 
 import { MetadataRoute } from 'next'
+import { BRAND } from '@/lib/brand'
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -34,7 +35,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/studio/play/', '/studio/settings/', '/api/'],
       },
     ],
-    sitemap: 'https://www.bloxdforge.com/sitemap.xml',
-    host: 'https://www.bloxdforge.com',
+    sitemap: `${BRAND.siteUrl}/sitemap.xml`,
+    host: BRAND.siteUrl,
   }
 }

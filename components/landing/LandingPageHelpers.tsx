@@ -20,7 +20,7 @@ import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 export function StatItem({ label, value }: { label: string, value: string }) {
   return (
-    <div className="text-center bg-background md:bg-transparent p-4 md:p-0 rounded-2xl md:rounded-none border border-surface-border md:border-none" data-bf-stat={label.toLowerCase()}>
+    <div className="text-center bg-background md:bg-transparent p-4 md:p-0 rounded-2xl md:rounded-none border border-surface-border md:border-none" data-pb-stat={label.toLowerCase()}>
       <div 
         className="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-1 md:mb-2"
         data-stat-value={value}
@@ -47,7 +47,7 @@ export function TechBadge({ icon, label }: { icon: React.ReactNode, label: strin
   return (
     <div className="flex items-center gap-2 px-3 md:px-4 py-1.5 md:py-2 bg-surface rounded-full border border-white/5 text-xs md:text-sm text-gray-300 whitespace-nowrap">
       {icon}
-      <span data-bf-tech={label}>{label}</span>
+      <span data-pb-tech={label}>{label}</span>
     </div>
   );
 }

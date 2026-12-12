@@ -72,7 +72,7 @@ export default function VoxelEditor({ file, onSave }: VoxelEditorProps) {
     }, 3000);
   }, [file, sendCurrent]);
   return (
-    <div className="flex flex-col h-full bg-[#0a0a0a]">
+    <div className="flex flex-col h-full bg-[#050510]">
       <div className="flex-1 relative">
         <iframe
           ref={iframeRef}

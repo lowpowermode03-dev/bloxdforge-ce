@@ -156,7 +156,7 @@ export default function ConflictModal({ conflict, onResolve, onClose }: Conflict
       <div className="bg-surface-elevated border border-surface-border rounded-xl w-full max-w-2xl shadow-[rgba(0,0,0,0.5)_0px_8px_24px] ring-1 ring-white/5 animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]" role="dialog" aria-modal="true" aria-label="Resolve file conflict">
         <div className="flex justify-between items-center p-4 border-b border-surface-border shrink-0">
           <h3 className="font-semibold tracking-tight text-foreground text-lg">Resolve Conflict</h3>
-          <button onClick={onClose} aria-label="Close modal" className="bf-press p-2 text-text-muted hover:text-foreground hover:bg-surface-hover rounded-lg transition-colors duration-150"><X size={20} aria-hidden="true"/></button>
+          <button onClick={onClose} aria-label="Close modal" className="pb-press p-2 text-text-muted hover:text-foreground hover:bg-surface-hover rounded-lg transition-colors duration-150"><X size={20} aria-hidden="true"/></button>
         </div>
         <div className="p-6 overflow-y-auto custom-scrollbar">
           <p className="text-center mb-6 text-text-muted text-sm">
@@ -175,7 +175,7 @@ export default function ConflictModal({ conflict, onResolve, onClose }: Conflict
                              key={opt.id}
                              onClick={() => setMode(opt.id as CompareMode)}
                              className={clsx(
-                                 "bf-press flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-150",
+                                 "pb-press flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors duration-150",
                                  mode === opt.id ? "bg-surface-elevated text-foreground" : "text-text-muted hover:text-foreground hover:bg-surface-hover"
                              )}
                          >
@@ -187,7 +187,7 @@ export default function ConflictModal({ conflict, onResolve, onClose }: Conflict
                 {renderComparison()}
                 <button 
                      onClick={() => setIsComparing(false)} 
-                     className="bf-press mx-auto flex items-center gap-2 text-sm text-text-muted hover:text-foreground transition-colors duration-150"
+                     className="pb-press mx-auto flex items-center gap-2 text-sm text-text-muted hover:text-foreground transition-colors duration-150"
                  >
                      <ArrowLeftRight size={14} /> Back to Overview
                  </button>
@@ -196,7 +196,7 @@ export default function ConflictModal({ conflict, onResolve, onClose }: Conflict
              <div className="flex justify-center mb-8">
                   <button 
                      onClick={() => setIsComparing(true)} 
-                      className="bf-press flex items-center gap-2 px-6 py-2.5 bg-surface-hover hover:bg-surface-elevated rounded-lg text-sm font-semibold text-foreground transition-colors duration-150 border border-surface-border hover:border-hairline-strong"
+                      className="pb-press flex items-center gap-2 px-6 py-2.5 bg-surface-hover hover:bg-surface-elevated rounded-lg text-sm font-semibold text-foreground transition-colors duration-150 border border-surface-border hover:border-hairline-strong"
                  >
                     <Eye size={16} /> Compare Files
                 </button>
@@ -208,7 +208,7 @@ export default function ConflictModal({ conflict, onResolve, onClose }: Conflict
                  {isComparing && (
                       <button 
                          onClick={() => onResolve(conflict.path, 'existing')}
-                          className="bf-press w-full py-2.5 bg-surface-hover hover:bg-surface-elevated text-foreground text-sm font-semibold rounded-lg transition-colors duration-150 flex items-center justify-center gap-2 border border-surface-border hover:border-hairline-strong"
+                          className="pb-press w-full py-2.5 bg-surface-hover hover:bg-surface-elevated text-foreground text-sm font-semibold rounded-lg transition-colors duration-150 flex items-center justify-center gap-2 border border-surface-border hover:border-hairline-strong"
                       >
                         Keep Current
                      </button>
@@ -219,7 +219,7 @@ export default function ConflictModal({ conflict, onResolve, onClose }: Conflict
                 {isComparing && (
                      <button 
                          onClick={() => onResolve(conflict.path, 'incoming')}
-                         className="bf-press w-full py-2.5 bg-primary hover:bg-primary-hover text-white text-sm font-semibold rounded-lg transition-colors duration-150 flex items-center justify-center gap-2"
+                         className="pb-press w-full py-2.5 bg-primary hover:bg-primary-hover text-white text-sm font-semibold rounded-lg transition-colors duration-150 flex items-center justify-center gap-2"
                      >
                         Use Incoming
                     </button>
@@ -242,7 +242,7 @@ function ConflictOption({ asset, title, onSelect }: { asset: RemixAsset, title: 
       </div>
       <button 
         onClick={onSelect}
-        className="bf-press mt-auto w-full py-2.5 bg-surface-hover hover:bg-surface-elevated hover:text-foreground text-text-muted text-sm font-semibold rounded-lg transition-colors duration-150 flex items-center justify-center gap-2 border border-surface-border hover:border-hairline-strong"
+        className="pb-press mt-auto w-full py-2.5 bg-surface-hover hover:bg-surface-elevated hover:text-foreground text-text-muted text-sm font-semibold rounded-lg transition-colors duration-150 flex items-center justify-center gap-2 border border-surface-border hover:border-hairline-strong"
       >
         <Check size={16} /> Keep this version
       </button>

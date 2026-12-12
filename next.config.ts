@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Arena previews use ephemeral <port>-<sandbox>.e2b.app origins.
+  // Allow the preview origin in dev so Next's HMR assets load cleanly.
+  allowedDevOrigins: ['*.e2b.app'],
   compress: true,
   experimental: {
     staleTimes: {
@@ -64,7 +67,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://challenges.cloudflare.com",
       "img-src 'self' data: https: blob: https://i.imgur.com https://*.vercel.app https://bloxdhub.com",
       "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
-      "connect-src 'self' blob: https://openrouter.ai https://challenges.cloudflare.com https://bloxdhub.com https://www.gstatic.com https://cdn.babylonjs.com",
+      "connect-src 'self' blob: https://openrouter.ai https://*.supabase.co https://challenges.cloudflare.com https://bloxdhub.com https://www.gstatic.com https://cdn.babylonjs.com",
       "worker-src 'self' blob: data:",
       "child-src 'self' blob:",
       "frame-src 'self' https://bloxd.io https://*.bloxd.io https://challenges.cloudflare.com https://web.blockbench.net",
@@ -80,7 +83,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://challenges.cloudflare.com",
       "img-src 'self' data: https: blob: https://i.imgur.com https://*.vercel.app https://bloxdhub.com",
       "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
-      "connect-src 'self' blob: https://openrouter.ai https://challenges.cloudflare.com https://bloxdhub.com https://www.gstatic.com https://cdn.babylonjs.com",
+      "connect-src 'self' blob: https://openrouter.ai https://*.supabase.co https://challenges.cloudflare.com https://bloxdhub.com https://www.gstatic.com https://cdn.babylonjs.com",
       "worker-src 'self' blob: data:",
       "child-src 'self' blob:",
       "frame-src 'self' https://bloxd.io https://*.bloxd.io https://challenges.cloudflare.com https://web.blockbench.net",
@@ -122,6 +125,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Legacy BloxdForge domains → PlanetBloxd canonical URL.
       {
         source: '/:path*',
         has: [
@@ -130,9 +134,22 @@ const nextConfig: NextConfig = {
             value: 'bloxdforge.com',
           },
         ],
-        destination: 'https://www.bloxdforge.com/:path*',
+        destination: 'https://planet-bloxd.vercel.app/:path*',
         permanent: true,
       },
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.bloxdforge.com',
+          },
+        ],
+        destination: 'https://planet-bloxd.vercel.app/:path*',
+        permanent: true,
+      },
+      { source: '/studio/wiki/guides/bloxdforge-versions', destination: '/studio/wiki/guides/planetbloxd-versions', permanent: true },
+      { source: '/studio/wiki/guides/why-choose-bloxdforge', destination: '/studio/wiki/guides/why-choose-planetbloxd', permanent: true },
       { source: '/app', destination: '/studio', permanent: true },
       { source: '/mobile', destination: '/studio', permanent: true },
       { source: '/app/assets/:path*', destination: '/studio/workshop', permanent: true },

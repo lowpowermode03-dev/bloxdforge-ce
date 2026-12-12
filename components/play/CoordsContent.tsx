@@ -28,34 +28,34 @@ export default function CoordsContent({ coords, newCoord, setNewCoord, onSave, o
   return (
     <div className="space-y-4">
       <div className="space-y-2 bg-surface p-3 rounded-lg border border-surface-border">
-        <input 
-          placeholder="Location Name (e.g. Base, Diamond Mine)" 
-          className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors" 
-          value={newCoord.name} 
-          onChange={e => setNewCoord({...newCoord, name: e.target.value})} 
+        <input
+          placeholder="Location Name (e.g. Base, Diamond Mine)"
+          className="w-full bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+          value={newCoord.name}
+          onChange={e => setNewCoord({...newCoord, name: e.target.value})}
         />
         <div className="grid grid-cols-3 gap-2">
-          <input 
-            placeholder="X" 
-            className="bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors text-center font-mono" 
-            value={newCoord.x} 
-            onChange={e => setNewCoord({...newCoord, x: e.target.value})} 
+          <input
+            placeholder="X"
+            className="bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors text-center font-mono"
+            value={newCoord.x}
+            onChange={e => setNewCoord({...newCoord, x: e.target.value})}
           />
-          <input 
-            placeholder="Y" 
-            className="bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors text-center font-mono" 
-            value={newCoord.y} 
-            onChange={e => setNewCoord({...newCoord, y: e.target.value})} 
+          <input
+            placeholder="Y"
+            className="bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors text-center font-mono"
+            value={newCoord.y}
+            onChange={e => setNewCoord({...newCoord, y: e.target.value})}
           />
-          <input 
-            placeholder="Z" 
-            className="bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors text-center font-mono" 
-            value={newCoord.z} 
-            onChange={e => setNewCoord({...newCoord, z: e.target.value})} 
+          <input
+            placeholder="Z"
+            className="bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors text-center font-mono"
+            value={newCoord.z}
+            onChange={e => setNewCoord({...newCoord, z: e.target.value})}
           />
         </div>
-        <button 
-          onClick={onSave} 
+        <button
+          onClick={onSave}
           disabled={!newCoord.name || !newCoord.x}
           className="w-full bg-primary text-white font-bold text-xs rounded-lg hover:bg-primary-hover transition-all shadow-sm shadow-primary/10 disabled:opacity-50 disabled:shadow-none mt-1"
         >
@@ -74,8 +74,8 @@ export default function CoordsContent({ coords, newCoord, setNewCoord, onSave, o
                 <MapPin size={10} className="text-primary" /> {c.x}, {c.y}, {c.z}
               </span>
             </div>
-            <button 
-              onClick={() => onDelete(i)} 
+            <button
+              onClick={() => onDelete(i)}
               className="p-1.5 text-text-subtle hover:text-red-400 hover:bg-surface rounded-md transition-colors"
             >
               <Trash2 size={14} />

@@ -83,7 +83,7 @@ export default function RemixClient() {
     }
   };
   return (
-    <div className="h-full w-full bg-[#0a0a0a] flex overflow-hidden">
+    <div className="h-full w-full bg-[#050510] flex overflow-hidden">
       <AssetBrowser isOpen={isBrowserOpen} onClose={() => setIsBrowserOpen(false)} initialPackUrl={initialPackUrl} />
       {isModuleModalOpen && (
         <ModuleSelectorModal 
@@ -105,19 +105,19 @@ export default function RemixClient() {
             value={packName}
             onChange={e => setPackName(e.target.value)}
             placeholder="My Remix Pack"
-            className="w-full h-11 bg-[#0a0a0a] border border-surface-border rounded-lg px-3 text-sm font-medium text-foreground placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors duration-150"
+            className="w-full h-11 bg-[#050510] border border-surface-border rounded-lg px-3 text-sm font-medium text-foreground placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors duration-150"
           />
         </div>
         <div className="flex-1 overflow-y-auto p-2 custom-scrollbar">
           <div className="px-3 py-2 text-[11px] font-semibold text-text-subtle uppercase tracking-wider">Navigation</div>
           <nav className="space-y-1 mb-6" aria-label="Remix sections">
-            <button onClick={() => setActiveTab('assets')} className={clsx("bf-press w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary", activeTab === 'assets' ? "bg-primary/10 text-primary font-medium" : "text-text-muted hover:bg-surface-hover hover:text-foreground")}>
+            <button onClick={() => setActiveTab('assets')} className={clsx("pb-press w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary", activeTab === 'assets' ? "bg-primary/10 text-primary font-medium" : "text-text-muted hover:bg-surface-hover hover:text-foreground")}>
               <Layers size={18} aria-hidden="true" /> Asset Manager
             </button>
-            <button onClick={() => setActiveTab('styles')} className={clsx("bf-press w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary", activeTab === 'styles' ? "bg-primary/10 text-primary font-medium" : "text-text-muted hover:bg-surface-hover hover:text-foreground")}>
+            <button onClick={() => setActiveTab('styles')} className={clsx("pb-press w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary", activeTab === 'styles' ? "bg-primary/10 text-primary font-medium" : "text-text-muted hover:bg-surface-hover hover:text-foreground")}>
               <Palette size={18} aria-hidden="true" /> Styles
             </button>
-            <button onClick={() => setActiveTab('export')} className={clsx("bf-press w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary", activeTab === 'export' ? "bg-primary/10 text-primary font-medium" : "text-text-muted hover:bg-surface-hover hover:text-foreground")}>
+            <button onClick={() => setActiveTab('export')} className={clsx("pb-press w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary", activeTab === 'export' ? "bg-primary/10 text-primary font-medium" : "text-text-muted hover:bg-surface-hover hover:text-foreground")}>
               <Download size={18} aria-hidden="true" /> Export
             </button>
           </nav>
@@ -138,23 +138,23 @@ export default function RemixClient() {
                   {Object.keys(activeModules).map(id => (
                     <div key={id} className="flex items-center justify-between px-3 py-2 text-xs text-text-muted bg-surface-elevated rounded-md border border-surface-border group">
                       <span className="truncate font-medium text-foreground">{REMIX_MODULES[id]?.name || id}</span>
-                      <button onClick={() => removeModule(id)} aria-label={`Remove ${REMIX_MODULES[id]?.name || id}`} className="bf-press opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-text-subtle hover:text-red-300 hover:bg-red-500/10 p-1 rounded-md transition-colors duration-150">
+                      <button onClick={() => removeModule(id)} aria-label={`Remove ${REMIX_MODULES[id]?.name || id}`} className="pb-press opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-text-subtle hover:text-red-300 hover:bg-red-500/10 p-1 rounded-md transition-colors duration-150">
                         <Trash2 size={12} aria-hidden="true" />
                       </button>
                     </div>
                   ))}
                 </div>
-                <button onClick={() => setIsModuleModalOpen(true)} className="bf-press w-full mt-4 py-2 border border-dashed border-surface-border hover:border-hairline-strong rounded-lg text-xs font-medium text-text-muted hover:text-foreground transition-colors duration-150">
+                <button onClick={() => setIsModuleModalOpen(true)} className="pb-press w-full mt-4 py-2 border border-dashed border-surface-border hover:border-hairline-strong rounded-lg text-xs font-medium text-text-muted hover:text-foreground transition-colors duration-150">
                   + Add Style Module
                 </button>
              </div>
           )}
         </div>
         <div className="p-4 border-t border-surface-border grid gap-2">
-            <button onClick={() => setIsBrowserOpen(true)} className="bf-press w-full py-2.5 bg-primary hover:bg-primary-hover text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150">
+            <button onClick={() => setIsBrowserOpen(true)} className="pb-press w-full py-2.5 bg-primary hover:bg-primary-hover text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150">
                 <Plus size={16} aria-hidden="true" /> Import Assets
             </button>
-            <button onClick={async () => { await openInCreator(packName); router.push('/studio/creator'); }} className="bf-press w-full py-2.5 bg-surface-hover hover:bg-surface-elevated text-foreground rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 border border-surface-border hover:border-hairline-strong">
+            <button onClick={async () => { await openInCreator(packName); router.push('/studio/creator'); }} className="pb-press w-full py-2.5 bg-surface-hover hover:bg-surface-elevated text-foreground rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 border border-surface-border hover:border-hairline-strong">
                 <Hammer size={16} aria-hidden="true" /> Open in Creator
             </button>
         </div>
@@ -173,7 +173,7 @@ export default function RemixClient() {
               {activeTab === 'export' && 'Generate a Bloxd.io-compatible pack ZIP.'}
             </p>
           </div>
-          <button onClick={handleDownload} disabled={isGenerating} className="bf-press px-6 py-2.5 bg-primary hover:bg-primary-hover text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-primary">
+          <button onClick={handleDownload} disabled={isGenerating} className="pb-press px-6 py-2.5 bg-primary hover:bg-primary-hover text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-primary">
             {isGenerating ? <Loader2 className="animate-spin" size={18} data-force-animation="on" /> : <Download size={18} aria-hidden="true" />}
             Export Zip
           </button>
@@ -194,7 +194,7 @@ export default function RemixClient() {
                             <Palette size={32} className="mx-auto mb-3 text-text-subtle" aria-hidden="true" />
                             <h4 className="text-lg font-semibold tracking-tight text-foreground">No Styles Configured</h4>
                             <p className="text-sm text-text-subtle mt-1">Add a style module to customize the interface.</p>
-                            <button onClick={() => setIsModuleModalOpen(true)} className="bf-press mt-4 text-primary text-sm font-semibold hover:underline inline-flex items-center gap-1 transition-colors duration-150">Browse Modules <ArrowRight size={14} aria-hidden="true" /></button>
+                            <button onClick={() => setIsModuleModalOpen(true)} className="pb-press mt-4 text-primary text-sm font-semibold hover:underline inline-flex items-center gap-1 transition-colors duration-150">Browse Modules <ArrowRight size={14} aria-hidden="true" /></button>
                           </div>
                         ) : (
                           Object.keys(activeModules).map(moduleId => (
@@ -226,7 +226,7 @@ export default function RemixClient() {
                               <span className="text-2xl font-bold tabular-nums text-foreground">{Object.keys(activeModules).length}</span>
                             </div>
                         </div>
-                        <button onClick={handleDownload} disabled={isGenerating} className="bf-press w-full py-3 bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-lg rounded-lg transition-colors duration-150 flex items-center justify-center gap-3 focus-visible:outline-2 focus-visible:outline-primary">
+                        <button onClick={handleDownload} disabled={isGenerating} className="pb-press w-full py-3 bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-lg rounded-lg transition-colors duration-150 flex items-center justify-center gap-3 focus-visible:outline-2 focus-visible:outline-primary">
                             {isGenerating ? <Loader2 className="animate-spin" data-force-animation="on" /> : <Download aria-hidden="true" />}
                             Build Your Pack
                         </button>
@@ -244,7 +244,7 @@ function ModuleSelectorModal({ onClose, onSelect, activeIds }: { onClose: () => 
       <div className="bg-surface-elevated border border-surface-border rounded-xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden shadow-[rgba(0,0,0,0.5)_0px_8px_24px] ring-1 ring-white/5 animate-in fade-in zoom-in-95 duration-200">
         <div className="flex justify-between items-center p-4 border-b border-surface-border">
           <h2 className="text-xl font-semibold tracking-tight text-foreground">Available Styles</h2>
-          <button onClick={onClose} aria-label="Close modal" className="bf-press p-2 text-text-muted hover:text-foreground hover:bg-surface-hover rounded-lg transition-colors duration-150"><X aria-hidden="true" /></button>
+          <button onClick={onClose} aria-label="Close modal" className="pb-press p-2 text-text-muted hover:text-foreground hover:bg-surface-hover rounded-lg transition-colors duration-150"><X aria-hidden="true" /></button>
         </div>
         <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 custom-scrollbar">
           {Object.entries(REMIX_MODULES).map(([id, def]) => {
@@ -255,7 +255,7 @@ function ModuleSelectorModal({ onClose, onSelect, activeIds }: { onClose: () => 
                 disabled={isActive}
                 onClick={() => onSelect(id)}
                 className={clsx(
-                  "bf-press p-5 rounded-xl border text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary",
+                  "pb-press p-5 rounded-xl border text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary",
                   isActive ? "bg-surface border-surface-border opacity-50 cursor-not-allowed" : "bg-surface border-surface-border hover:border-primary/50 hover:bg-surface-hover"
                 )}
               >
@@ -284,7 +284,7 @@ function ModuleConfigCard({ config, values, onUpdate, onRemove }: { config: Modu
           <div className="p-2 bg-primary/10 text-primary rounded-lg"><Settings2 size={16} aria-hidden="true" /></div>
           <h4 className="font-semibold tracking-tight text-foreground text-sm">{config.name}</h4>
         </div>
-        <button onClick={onRemove} aria-label="Remove module" className="bf-press text-text-subtle hover:text-red-300 hover:bg-red-500/10 rounded-md p-1 transition-colors duration-150"><X size={18} aria-hidden="true" /></button>
+        <button onClick={onRemove} aria-label="Remove module" className="pb-press text-text-subtle hover:text-red-300 hover:bg-red-500/10 rounded-md p-1 transition-colors duration-150"><X size={18} aria-hidden="true" /></button>
       </div>
       <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
         {config.inputs.length === 0 ? (
@@ -340,7 +340,7 @@ function FileTreeEmptyState({ onBrowse }: { onBrowse: () => void }) {
     <div className="flex flex-col items-center text-center">
       <div className="p-3 bg-surface-elevated border border-surface-border rounded-full mb-3"><Layers size={20} className="text-text-subtle" aria-hidden="true" /></div>
       <p className="text-sm font-medium text-text-muted">No assets added</p>
-      <button onClick={onBrowse} className="bf-press mt-2 text-xs font-semibold text-primary hover:underline transition-colors duration-150">Browse Workshop</button>
+      <button onClick={onBrowse} className="pb-press mt-2 text-xs font-semibold text-primary hover:underline transition-colors duration-150">Browse Workshop</button>
     </div>
   );
 }

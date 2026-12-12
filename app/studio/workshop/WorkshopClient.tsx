@@ -286,8 +286,8 @@ function WorkshopContent() {
   const { startDownload, endDownload, isDownloading } = useDownloadAnimation();
   useEffect(() => {
     const handler = () => setShowSanitizedModal(true);
-    window.addEventListener('bf-show-sanitization-warning', handler);
-    return () => window.removeEventListener('bf-show-sanitization-warning', handler);
+    window.addEventListener('pb-show-sanitization-warning', handler);
+    return () => window.removeEventListener('pb-show-sanitization-warning', handler);
   }, []);
   const tabs: ('builds' | 'textures' | 'scripts')[] = ['builds', 'textures', 'scripts'];
   const currentTabIndex = tabs.indexOf(activeTab);
@@ -573,7 +573,7 @@ function WorkshopContent() {
                   <div className="absolute right-0 mt-2 w-48 p-3 bg-black/90 backdrop-blur-md border border-white/10 rounded-lg shadow-xl opacity-0 group-hover/ai:opacity-100 transition-opacity duration-200 pointer-events-none group-hover/ai:pointer-events-auto z-40">
                       <div className="flex items-start gap-2">
                           <p className="text-[10px] leading-relaxed text-gray-300">
-                              BloxdForge shuns creations that use AI to misrepresent their work or may not work as expected.
+                              PlanetBloxd shuns creations that use AI to misrepresent their work or may not work as expected.
                           </p>
                       </div>
                   </div>
@@ -655,7 +655,7 @@ function WorkshopContent() {
                   <div className="absolute right-0 mt-2 w-48 p-3 bg-black/90 backdrop-blur-md border border-white/10 rounded-lg shadow-xl opacity-0 group-hover/ai:opacity-100 transition-opacity duration-200 pointer-events-none group-hover/ai:pointer-events-auto z-40">
                       <div className="flex items-start gap-2">
                           <p className="text-[10px] leading-relaxed text-gray-300">
-                              BloxdForge shuns creations that use AI to misrepresent their work or may not work as expected.
+                              PlanetBloxd shuns creations that use AI to misrepresent their work or may not work as expected.
                           </p>
                       </div>
                   </div>
@@ -758,7 +758,7 @@ function WorkshopContent() {
                   <div className="absolute right-0 mt-2 w-48 p-3 bg-black/90 backdrop-blur-md border border-white/10 rounded-lg shadow-xl opacity-0 group-hover/ai:opacity-100 transition-opacity duration-200 pointer-events-none group-hover/ai:pointer-events-auto z-40">
                       <div className="flex items-start gap-2">
                           <p className="text-[10px] leading-relaxed text-gray-300">
-                              BloxdForge shuns creations that use AI to misrepresent their work or may not work as expected.
+                              PlanetBloxd shuns creations that use AI to misrepresent their work or may not work as expected.
                           </p>
                       </div>
                   </div>
@@ -1220,7 +1220,7 @@ function WorkshopContent() {
 export default function WorkshopPage() {
   return (
     <Suspense fallback={
-      <div className="h-full w-full flex flex-col items-center justify-center bg-[#0a0a0a] text-text-subtle gap-4">
+      <div className="h-full w-full flex flex-col items-center justify-center bg-[#050510] text-text-subtle gap-4">
         <Loader2 className="w-8 h-8 animate-spin text-primary" data-force-animation="on" />
         <p>Loading Workshop...</p>
       </div>

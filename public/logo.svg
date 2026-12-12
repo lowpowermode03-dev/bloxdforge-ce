@@ -1,3 +1,28 @@
-<svg width="450" height="450" viewBox="0 0 450 243" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M449.414 51H448.914C363.242 50.9172 333.891 104.056 336.912 137.455C338.437 154.318 340.664 169.672 350.385 184.074C360.105 198.477 377.367 211.992 409.104 225.037L409.414 225.165V243H323.421L323.414 242.507C323.086 216.864 312.649 203.643 301.69 196.873C290.689 190.076 279.094 189.739 276.463 189.998C273.716 190.268 263.384 190.399 253.39 196.944C243.429 203.467 233.724 216.424 232.413 242.525L232.39 243H164.414V225.232L164.637 225.084C203.212 199.37 219.818 170.896 217.415 137.536C216.212 120.843 210.435 108.198 198.958 99.1094C187.458 90.0018 170.175 84.416 145.864 81.9971L145.414 81.9531V0H449.414V51ZM122.414 69.0459L121.87 68.998C83.5119 65.6405 58.4562 60.3606 40.3428 51.7734C22.2029 43.1737 11.0606 31.2739 0.493164 14.7695L0 14H122.414V69.0459Z" fill="#FF790A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="planet" x1="114" y1="128" x2="398" y2="386" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA"/><stop offset=".52" stop-color="#7C5CFF"/><stop offset="1" stop-color="#4F3FCB"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="42" y1="316" x2="468" y2="192" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/><stop offset=".46" stop-color="#8B7CFF"/><stop offset="1" stop-color="#C4B5FD"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 220 -220 0 256 256)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C5CFF" stop-opacity=".22"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <clipPath id="clip"><circle cx="256" cy="248" r="128"/></clipPath>
+  </defs>
+  <circle cx="256" cy="256" r="222" fill="url(#glow)"/>
+  <circle cx="256" cy="248" r="128" fill="#7C5CFF" opacity=".26" filter="url(#blur)"/>
+  <circle cx="256" cy="248" r="128" fill="url(#planet)"/>
+  <g clip-path="url(#clip)" opacity=".34" stroke="#EDE9FE" stroke-width="18" stroke-linecap="round">
+    <path d="M166 154c28 20 55 29 82 29s53-8 81-25M128 222c41 24 83 36 128 36s87-12 128-36M141 297c36-19 74-28 115-28s79 9 115 28M187 371c20-10 43-15 69-15s49 5 69 15"/>
+  </g>
+  <ellipse cx="256" cy="252" rx="212" ry="75" transform="rotate(-23 256 252)" stroke="#080719" stroke-width="38"/>
+  <ellipse cx="256" cy="252" rx="212" ry="75" transform="rotate(-23 256 252)" stroke="url(#ring)" stroke-width="22"/>
+  <path d="M64 333c59-58 127-105 201-137 69-30 131-45 183-43" stroke="#22D3EE" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="394" cy="91" r="13" fill="#22D3EE"/>
+  <circle cx="100" cy="139" r="7" fill="#C4B5FD"/>
 </svg>

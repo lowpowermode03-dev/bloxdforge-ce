@@ -25,7 +25,7 @@ export default function BlogsAndGuidesPage() {
       <div className="max-w-7xl mx-auto min-h-full flex flex-col space-y-8 pb-20">
         <header>
           <h1 className="text-3xl font-bold text-white mb-2">Blogs &amp; Guides</h1>
-          <p className="text-text-muted">Everything you need to know about Bloxd and BloxdForge.</p>
+          <p className="text-text-muted">Everything you need to know about Bloxd and PlanetBloxd.</p>
         </header>
         <div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in duration-300"
@@ -38,8 +38,8 @@ export default function BlogsAndGuidesPage() {
               href={`/studio/wiki/guides/${guide.id}`}
               className="group relative bg-background border border-surface-border rounded-2xl p-6 hover:border-primary/50 transition-all cursor-pointer shadow-lg hover:shadow-primary/5 flex flex-col justify-between overflow-hidden"
               role="listitem"
-              data-bf-guide-id={guide.id}
-              data-bf-type={guide.type}
+              data-pb-guide-id={guide.id}
+              data-pb-type={guide.type}
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-150 group-hover:bg-primary/10" />
               <div>

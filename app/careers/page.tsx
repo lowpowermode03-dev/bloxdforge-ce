@@ -22,8 +22,8 @@ import { ArrowLeft, MapPin, Briefcase } from "lucide-react";
 import imageKitLoader from "@/lib/image-loader";
 export default function CareersPage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-foreground selection:bg-primary/30 selection:text-white">
-      <nav className="w-full border-b border-white/[0.06] bg-[#0a0a0a]/80 backdrop-blur-sm sticky top-0 z-50">
+    <div className="min-h-screen bg-[#050510] text-foreground selection:bg-primary/30 selection:text-white">
+      <nav className="w-full border-b border-white/[0.06] bg-[#050510]/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-5">
             <Link href="/" className="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
@@ -31,12 +31,12 @@ export default function CareersPage() {
                 <Image
                   loader={imageKitLoader}
                   src="/logo.svg"
-                  alt="BloxdForge Logo"
+                  alt="PlanetBloxd Logo"
                   fill
                   className="object-contain"
                 />
               </div>
-              <span className="font-semibold text-sm text-white">BloxdForge</span>
+              <span className="font-semibold text-sm text-white">PlanetBloxd</span>
             </Link>
             <span className="text-white/10 text-sm">/</span>
             <span className="text-sm text-white/50">Careers</span>
@@ -58,12 +58,12 @@ export default function CareersPage() {
             <br className="hidden md:block" /> players rely on every month.
           </h1>
           <p className="text-base md:text-lg text-white/45 leading-relaxed max-w-2xl">
-            BloxdForge is the #1 utility platform for the Bloxd.io community.
+            PlanetBloxd is the #1 utility platform for the Bloxd.io community.
             We&apos;re looking for people who care about craft and want to ship
             work that gets used.
           </p>
           <p className="text-sm text-white/35 leading-relaxed max-w-2xl mt-4">
-            BloxdForge is a community-driven open-source project. These are
+            PlanetBloxd is a community-driven open-source project. These are
             volunteer contributor roles &mdash; no salary, but genuine impact,
             real users, and work you can point to.
           </p>

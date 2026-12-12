@@ -29,7 +29,7 @@ interface DocFile {
   name: string;
   url: string;
 }
-const CACHE_KEY = "bloxdforge_docs_cache";
+const CACHE_KEY = "planetbloxd_docs_cache";
 const CACHE_DURATION = 86400000;
 function slugify(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -248,7 +248,7 @@ export default function ApiDocsPage() {
     };
   }, []);
   return (
-    <div className="flex-1 flex flex-col lg:flex-row h-full w-full bg-[#0a0a0a] text-foreground select-text overflow-hidden">
+    <div className="flex-1 flex flex-col lg:flex-row h-full w-full bg-[#050510] text-foreground select-text overflow-hidden">
       <header className="lg:hidden flex items-center justify-between px-4 py-3 bg-background border-b border-surface-border shrink-0 z-30">
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -273,7 +273,7 @@ export default function ApiDocsPage() {
               placeholder="Search reference files..."
               value={docSearch}
               onChange={(e) => setDocSearch(e.target.value)}
-              className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg pl-9 pr-4 py-1.5 text-xs text-white focus:outline-none focus:border-primary placeholder:text-text-subtle transition-colors"
+              className="w-full bg-[#050510] border border-surface-border rounded-lg pl-9 pr-4 py-1.5 text-xs text-white focus:outline-none focus:border-primary placeholder:text-text-subtle transition-colors"
             />
           </div>
         </div>
@@ -314,7 +314,7 @@ export default function ApiDocsPage() {
         </div>
       </aside>
       <main className="flex-1 flex overflow-hidden relative min-w-0">
-        <div className="flex-1 overflow-y-auto custom-scrollbar flex justify-center bg-[#0a0a0a]">
+        <div className="flex-1 overflow-y-auto custom-scrollbar flex justify-center bg-[#050510]">
           <div className="w-full max-w-3xl px-6 md:px-12 py-10 md:py-16">
             {loadingDoc ? (
               <div className="h-[60vh] flex flex-col items-center justify-center text-text-subtle gap-3">

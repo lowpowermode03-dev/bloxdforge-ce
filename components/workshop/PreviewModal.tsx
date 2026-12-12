@@ -230,7 +230,7 @@ export default function PreviewModal({ isOpen, onClose, zipUrl, packName, initia
         >
           <X size={20} />
         </button>
-        <div className="order-1 md:order-2 flex-1 bg-[#0a0a0a] relative flex flex-col h-[40vh] md:h-auto min-h-[300px]">
+        <div className="order-1 md:order-2 flex-1 bg-[#050510] relative flex flex-col h-[40vh] md:h-auto min-h-[300px]">
           {loading ? (
             <div className="flex-1 flex items-center justify-center text-text-subtle">
               <p>Loading 3D Preview...</p>
@@ -262,7 +262,7 @@ export default function PreviewModal({ isOpen, onClose, zipUrl, packName, initia
             </div>
           ) : (
             <div className="flex flex-col h-full">
-              <div className="relative aspect-[3/1] md:aspect-square w-full bg-[#0a0a0a] border-b border-surface-border shrink-0 hidden md:block">
+              <div className="relative aspect-[3/1] md:aspect-square w-full bg-[#050510] border-b border-surface-border shrink-0 hidden md:block">
                 {metadata?.bannerUrl ? (
                   <Image
                     loader={imageKitLoader}

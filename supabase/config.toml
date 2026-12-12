@@ -1,0 +1,23 @@
+# Supabase CLI configuration for the PlanetBloxd project.
+# Database credentials and API keys are intentionally not stored here.
+project_id = "planetbloxd"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "https://planet-bloxd.vercel.app"
+additional_redirect_urls = ["http://localhost:3000", "https://planet-bloxd.vercel.app"]

@@ -15,7 +15,8 @@
  */
 
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { persist, createJSONStorage } from 'zustand/middleware';
+import { getWithLegacy, toLegacyKey } from '@/lib/legacy-storage';
 interface SettingsState {
   renderScale: number;
   setRenderScale: (scale: number) => void;
@@ -97,7 +98,17 @@ export const useSettingsStore = create<SettingsState>()(
       setEditorFontFamily: (font) => set({ editorFontFamily: font }),
     }),
     {
-      name: 'bloxdforge_settings',
+      name: 'planetbloxd_settings',
+      storage: createJSONStorage(() => ({
+        getItem: (name) => getWithLegacy(name),
+        setItem: (name, value) => {
+          localStorage.setItem(name, value);
+        },
+        removeItem: (name) => {
+          localStorage.removeItem(name);
+          localStorage.removeItem(toLegacyKey(name));
+        },
+      })),
     }
   )
 );

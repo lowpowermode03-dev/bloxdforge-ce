@@ -19,7 +19,7 @@ import { Loader2 } from 'lucide-react';
 import SettingsClient from './SettingsClient';
 function SettingsPageFallback() {
     return (
-        <div className="h-full w-full flex flex-col items-center justify-center bg-[#0a0a0a] text-text-subtle gap-4">
+        <div className="h-full w-full flex flex-col items-center justify-center bg-[#050510] text-text-subtle gap-4">
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
             <p>Loading Settings...</p>
         </div>

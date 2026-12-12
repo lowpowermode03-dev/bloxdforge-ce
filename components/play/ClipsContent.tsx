@@ -36,15 +36,15 @@ export default function ClipsContent({ clips, clipInput, setClipInput, onSave, o
   return (
     <div className="space-y-4">
       <div className="flex gap-2">
-        <input 
-          placeholder="Paste a link, command, or snippet..." 
-          className="flex-1 bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors" 
+        <input
+          placeholder="Paste a link, command, or snippet..."
+          className="flex-1 bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
           value={clipInput}
           onChange={e => setClipInput(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && onSave()}
         />
-        <button 
-          onClick={onSave} 
+        <button
+          onClick={onSave}
           disabled={!clipInput.trim()}
           className="bg-primary text-white font-bold text-xs rounded-lg px-4 hover:bg-primary-hover transition-all shadow-sm shadow-primary/10 disabled:opacity-50 disabled:shadow-none"
         >
@@ -59,16 +59,16 @@ export default function ClipsContent({ clips, clipInput, setClipInput, onSave, o
           <div key={i} className="flex justify-between items-center bg-background border border-surface-border p-2.5 rounded-lg group hover:border-hairline-strong transition-colors">
             <span className="truncate max-w-[160px] text-xs font-mono text-gray-300">{clip}</span>
             <div className="flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button 
-                onClick={() => handleCopy(clip, i)} 
-                className="p-1.5 text-text-muted hover:text-white hover:bg-surface rounded-md transition-colors" 
+              <button
+                onClick={() => handleCopy(clip, i)}
+                className="p-1.5 text-text-muted hover:text-white hover:bg-surface rounded-md transition-colors"
                 title="Copy"
               >
                 {copiedIndex === i ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
               </button>
-              <button 
-                onClick={() => onDelete(i)} 
-                className="p-1.5 text-text-muted hover:text-red-400 hover:bg-surface rounded-md transition-colors" 
+              <button
+                onClick={() => onDelete(i)}
+                className="p-1.5 text-text-muted hover:text-red-400 hover:bg-surface rounded-md transition-colors"
                 title="Delete"
               >
                 <Trash2 size={14} />

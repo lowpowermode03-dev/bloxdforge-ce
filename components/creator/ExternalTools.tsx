@@ -20,8 +20,8 @@ import { ExternalLink } from "lucide-react";
 const BLOCKBENCH_URL = "https://web.blockbench.net/";
 export default function ExternalTools() {
   return (
-    <div className="flex flex-col h-full bg-[#0a0a0a]">
-      <div className="flex-1 relative bg-[#0a0a0a]">
+    <div className="flex flex-col h-full bg-[#050510]">
+      <div className="flex-1 relative bg-[#050510]">
         <iframe
           src={BLOCKBENCH_URL}
           className="w-full h-full border-none"

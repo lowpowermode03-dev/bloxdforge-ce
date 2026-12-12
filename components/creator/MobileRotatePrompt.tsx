@@ -19,7 +19,7 @@
 import { Smartphone } from 'lucide-react';
 export default function MobileRotatePrompt() {
     return (
-        <div className="md:hidden fixed inset-0 z-[200] bg-[#0a0a0a] flex flex-col items-center justify-center text-center p-8 landscape:hidden">
+        <div className="md:hidden fixed inset-0 z-[200] bg-[#050510] flex flex-col items-center justify-center text-center p-8 landscape:hidden">
             <div className="w-16 h-16 bg-surface rounded-full flex items-center justify-center mb-6 border border-surface-border">
                 <Smartphone className="w-8 h-8 text-primary -rotate-90" />
             </div>
