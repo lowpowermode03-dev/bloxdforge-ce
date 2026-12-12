@@ -62,7 +62,7 @@ export default function SettingsClient() {
     }
   };
   return (
-    <div className="flex flex-col md:flex-row h-full w-full bg-[#0a0a0a] overflow-hidden">
+    <div className="flex flex-col md:flex-row h-full w-full bg-[#050510] overflow-hidden">
       <aside className="w-full md:w-64 bg-background border-b md:border-b-0 md:border-r border-surface-border flex flex-col flex-shrink-0">
         <div className="p-6 border-b border-surface-border hidden md:block">
           <h2 className="font-bold text-white text-lg flex items-center gap-2">
@@ -82,7 +82,7 @@ export default function SettingsClient() {
           ))}
         </nav>
       </aside>
-      <main className="flex-1 overflow-y-auto bg-[#0a0a0a] p-4 md:p-12">
+      <main className="flex-1 overflow-y-auto bg-[#050510] p-4 md:p-12">
         <div className="max-w-3xl mx-auto space-y-10 animate-in fade-in slide-in-from-bottom-2 duration-300">
           {renderContent()}
         </div>

@@ -57,7 +57,7 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
   } = useStudioEvents(STUDIO_EVENTS);
   const ActiveEventModal = openEvent?.modal ?? null;
   return (
-    <div className="flex h-screen w-screen bg-[#0a0a0a] overflow-hidden">
+    <div className="flex h-screen w-screen bg-[#050510] overflow-hidden">
       <aside className={clsx(
         "hidden md:flex flex-col flex-shrink-0 bg-background border-r border-surface-border transition-all duration-300",
         isSidebarOpen ? "w-64" : "w-20"
@@ -67,7 +67,7 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
             <div className="w-8 h-8 relative shrink-0">
               <Image
                 src="/logo.svg"
-                alt="BloxdForge Logo"
+                alt="PlanetBloxd Logo"
                 fill
                 className="object-contain"
                 loader={imageKitLoader}
@@ -75,7 +75,7 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
             </div>
             {isSidebarOpen && (
               <span className="font-bold text-lg tracking-tight text-white">
-                BloxdForge
+                PlanetBloxd
               </span>
             )}
           </Link>
@@ -250,7 +250,7 @@ function ExternalIconsPopover({ isSidebarOpen }: { isSidebarOpen: boolean }) {
     };
   }, []);
   const externalLinks = [
-    { href: "https://bloxdforge.canny.io/user-feedback", icon: <MessageCircle size={16} />, label: "Feedback" },
+    { href: "https://github.com/lowpowermode03-dev/bloxdforge-ce/issues", icon: <MessageCircle size={16} />, label: "Feedback" },
     { href: "https://khrotu.org", icon: <GitHubIcon />, label: "GitHub Profile" },
   ];
   if (isSidebarOpen) {

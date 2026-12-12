@@ -21,9 +21,9 @@ import { WorkshopItem } from "@/components/landing/WorkshopMarquee";
 export const dynamic = 'force-static';
 async function getLandingPageData() {
   const defaults = {
-    schematics: 1500,
-    textures: 400,
-    scripts: 1500,
+    schematics: 0,
+    textures: 0,
+    scripts: 0,
     workshopRows: [[], [], []] as WorkshopItem[][]
   };
   try {

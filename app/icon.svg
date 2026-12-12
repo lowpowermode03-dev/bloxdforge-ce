@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs><linearGradient id="p" x1="128" y1="118" x2="394" y2="386" gradientUnits="userSpaceOnUse"><stop stop-color="#A78BFA"/><stop offset=".55" stop-color="#7C5CFF"/><stop offset="1" stop-color="#4F3FCB"/></linearGradient><linearGradient id="r" x1="47" y1="326" x2="472" y2="184" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset=".5" stop-color="#8B7CFF"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient><clipPath id="c"><circle cx="256" cy="248" r="128"/></clipPath></defs>
+  <rect width="512" height="512" rx="112" fill="#080719"/><circle cx="256" cy="248" r="128" fill="url(#p)"/>
+  <g clip-path="url(#c)" opacity=".36" stroke="#fff" stroke-width="18" stroke-linecap="round"><path d="M166 154c28 20 55 29 82 29s53-8 81-25M128 222c41 24 83 36 128 36s87-12 128-36M141 297c36-19 74-28 115-28s79 9 115 28M187 371c20-10 43-15 69-15s49 5 69 15"/></g>
+  <ellipse cx="256" cy="252" rx="212" ry="75" transform="rotate(-23 256 252)" stroke="#080719" stroke-width="38"/><ellipse cx="256" cy="252" rx="212" ry="75" transform="rotate(-23 256 252)" stroke="url(#r)" stroke-width="22"/>
+  <circle cx="394" cy="91" r="13" fill="#22D3EE"/><circle cx="100" cy="139" r="7" fill="#C4B5FD"/>
+</svg>

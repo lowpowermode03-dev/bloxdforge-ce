@@ -48,7 +48,7 @@ export default function CreatorClient() {
   } = useCreatorStore();
   const { confirmTextureDeletion, confirmPackDeletion } = useSettingsStore();
   const [tool, setTool] = useState<ToolType>('pencil');
-  const [color, setColor] = useState('#ff6b39');
+  const [color, setColor] = useState('#7c5cff');
   const [brushSize, setBrushSize] = useState(1);
   const [lightenDarkenIntensity, setLightenDarkenIntensity] = useState(5);
   const [fillMode, setFillMode] = useState<'fill' | 'unfill'>('fill');
@@ -96,7 +96,7 @@ export default function CreatorClient() {
     setIsTourOpen(true);
   }, [packs.length, dummyPackId]);
   useEffect(() => {
-    const tourSeen = localStorage.getItem('bloxdforge_studio_tour_seen');
+    const tourSeen = localStorage.getItem('planetbloxd_studio_tour_seen');
     if (!tourSeen) {
       setIsFirstTime(true);
       handleStartTour();
@@ -104,7 +104,7 @@ export default function CreatorClient() {
   }, [handleStartTour]);
   const handleFinishTour = () => {
     setIsTourOpen(false);
-    localStorage.setItem('bloxdforge_studio_tour_seen', 'true');
+    localStorage.setItem('planetbloxd_studio_tour_seen', 'true');
     setIsFirstTime(false);
     if (dummyPackId) {
       deletePack(dummyPackId);
@@ -238,7 +238,7 @@ export default function CreatorClient() {
   }, [selectedFileKey, updateFileContent]);
   if (!currentPackId) {
       return (
-        <div className="h-full w-full bg-[#0a0a0a] p-8 overflow-y-auto custom-scrollbar">
+        <div className="h-full w-full bg-[#050510] p-8 overflow-y-auto custom-scrollbar">
             {isTourOpen && <StudioTour onFinish={handleFinishTour} isFirstTime={isFirstTime} onAction={handleTourAction} />}
             {packToDelete && (
               <DeletePackConfirmationModal 
@@ -277,7 +277,7 @@ export default function CreatorClient() {
                                 autoFocus
                                 type="text" 
                                 placeholder="My Awesome Pack" 
-                                className="flex-1 bg-[#0a0a0a] border border-surface-border rounded-xl px-4 py-3 text-white focus:border-primary outline-none"
+                                className="flex-1 bg-[#050510] border border-surface-border rounded-xl px-4 py-3 text-white focus:border-primary outline-none"
                                 value={newPackName}
                                 onChange={e => setNewPackName(e.target.value)}
                                 onKeyDown={e => e.key === 'Enter' && handleCreatePack()}
@@ -345,14 +345,14 @@ export default function CreatorClient() {
   }
   if (isStoreLoading || isLoadingPack) {
     return (
-      <div className="h-full w-full flex flex-col items-center justify-center text-text-subtle gap-4 bg-[#0a0a0a]">
+      <div className="h-full w-full flex flex-col items-center justify-center text-text-subtle gap-4 bg-[#050510]">
         <Loader2 className="w-10 h-10 animate-spin" data-force-animation="on" />
         <p>Loading...</p>
       </div>
     );
   }
   return (
-    <div className="flex h-full w-full bg-[#0a0a0a] overflow-hidden">
+    <div className="flex h-full w-full bg-[#050510] overflow-hidden">
       <MobileRotatePrompt />
       {isTourOpen && <StudioTour onFinish={handleFinishTour} isFirstTime={isFirstTime} onAction={handleTourAction} />}
       {showNewFileModal && ( <NewFileModal onClose={() => setShowNewFileModal(false)} /> )}
@@ -392,7 +392,7 @@ export default function CreatorClient() {
         />
       </div>
       <div className="flex-1 flex flex-col h-full overflow-hidden">
-          <div id="tour-canvas-container" className="flex-1 relative bg-[#0a0a0a] overflow-hidden">
+          <div id="tour-canvas-container" className="flex-1 relative bg-[#050510] overflow-hidden">
             {selectedFile ? (
                 isGlb ? (
                     <VoxelEditor file={selectedFile} onSave={handleVoxelSave} />
@@ -428,7 +428,7 @@ export default function CreatorClient() {
                 )
             ) : (
                 <div 
-                    className="h-full flex items-center justify-center flex-col gap-6 text-text-subtle bg-[#0a0a0a]"
+                    className="h-full flex items-center justify-center flex-col gap-6 text-text-subtle bg-[#050510]"
                     onDragOver={(e) => { e.preventDefault(); }}
                     onDrop={(e) => {
                         e.preventDefault();

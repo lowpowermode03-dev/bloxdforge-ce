@@ -37,11 +37,11 @@ import {
 import toast from "react-hot-toast";
 import CustomColorPicker from "./CustomColorPicker";
 export type ToolType = 'pencil' | 'eraser' | 'picker' | 'lighten' | 'darken' | 'rect' | 'circle' | 'triangle' | 'fill' | 'marquee';
-const PALETTE_KEY = 'bloxdforge_palette';
-const PALETTE_BACKUP_KEY = 'bloxdforge_palette_backup';
+const PALETTE_KEY = 'planetbloxd_palette';
+const PALETTE_BACKUP_KEY = 'planetbloxd_palette_backup';
 const MAX_PALETTE_SIZE = 500;
 const DEFAULT_PALETTE = [
-  '#ff6b39', '#ffffff', '#000000', '#888888', 
+  '#7c5cff', '#ffffff', '#000000', '#888888',
   '#ff0000', '#00ff00', '#0000ff', '#ffff00'
 ];
 function loadPalette(): string[] {
@@ -106,10 +106,10 @@ interface ToolbarProps {
   canRedo?: boolean;
 }
 const brushTools: ToolType[] = ['pencil', 'eraser', 'lighten', 'darken'];
-const Toolbar = React.memo(function Toolbar({ 
-  activeTool, 
-  onToolChange, 
-  color, 
+const Toolbar = React.memo(function Toolbar({
+  activeTool,
+  onToolChange,
+  color,
   onColorChange,
   brushSize,
   onBrushSizeChange,
@@ -157,7 +157,7 @@ const Toolbar = React.memo(function Toolbar({
       <div className="p-4 space-y-6 overflow-y-auto custom-scrollbar">
         <section>
           <h3 className="text-xs font-bold text-text-subtle uppercase tracking-wider mb-3">Color</h3>
-          <CustomColorPicker 
+          <CustomColorPicker
             color={color}
             onChange={onColorChange}
             onSaveToPalette={handleAddColor}
@@ -247,8 +247,8 @@ const Toolbar = React.memo(function Toolbar({
           <div className="flex justify-between items-center mb-3">
              <h3 className="text-xs font-bold text-text-subtle uppercase tracking-wider">Tools</h3>
              <div className="flex gap-1">
-                <button 
-                  onClick={onUndo} 
+                <button
+                  onClick={onUndo}
                   disabled={!canUndo}
                   className="p-1.5 bg-surface-hover border border-surface-border rounded hover:text-white text-text-muted disabled:opacity-30 disabled:hover:text-text-muted transition-colors"
                   title="Undo (Ctrl+Z)"
@@ -256,7 +256,7 @@ const Toolbar = React.memo(function Toolbar({
                 >
                   <Undo size={14} aria-hidden="true" />
                 </button>
-                <button 
+                <button
                   onClick={onRedo}
                   disabled={!canRedo}
                   className="p-1.5 bg-surface-hover border border-surface-border rounded hover:text-white text-text-muted disabled:opacity-30 disabled:hover:text-text-muted transition-colors"
@@ -268,65 +268,65 @@ const Toolbar = React.memo(function Toolbar({
              </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <ToolBtn 
-              active={activeTool === 'pencil'} 
-              onClick={() => onToolChange('pencil')} 
-              icon={<Pencil size={18} />} 
-              label="Pencil" 
+            <ToolBtn
+              active={activeTool === 'pencil'}
+              onClick={() => onToolChange('pencil')}
+              icon={<Pencil size={18} />}
+              label="Pencil"
             />
-            <ToolBtn 
-              active={activeTool === 'eraser'} 
-              onClick={() => onToolChange('eraser')} 
-              icon={<Eraser size={18} />} 
-              label="Eraser" 
+            <ToolBtn
+              active={activeTool === 'eraser'}
+              onClick={() => onToolChange('eraser')}
+              icon={<Eraser size={18} />}
+              label="Eraser"
             />
-            <ToolBtn 
-              active={activeTool === 'fill'} 
-              onClick={() => onToolChange('fill')} 
-              icon={<PaintBucket size={18} />} 
-              label="Fill" 
+            <ToolBtn
+              active={activeTool === 'fill'}
+              onClick={() => onToolChange('fill')}
+              icon={<PaintBucket size={18} />}
+              label="Fill"
             />
-            <ToolBtn 
-              active={activeTool === 'marquee'} 
-              onClick={() => onToolChange('marquee')} 
-              icon={<Clipboard size={18} />} 
+            <ToolBtn
+              active={activeTool === 'marquee'}
+              onClick={() => onToolChange('marquee')}
+              icon={<Clipboard size={18} />}
               label="Select"
             />
-            <ToolBtn 
-              active={activeTool === 'picker'} 
-              onClick={() => onToolChange('picker')} 
-              icon={<Pipette size={18} />} 
-              label="Picker" 
+            <ToolBtn
+              active={activeTool === 'picker'}
+              onClick={() => onToolChange('picker')}
+              icon={<Pipette size={18} />}
+              label="Picker"
             />
-            <ToolBtn 
-              active={activeTool === 'rect'} 
-              onClick={() => onToolChange('rect')} 
-              icon={<Square size={18} />} 
-              label="Rectangle" 
+            <ToolBtn
+              active={activeTool === 'rect'}
+              onClick={() => onToolChange('rect')}
+              icon={<Square size={18} />}
+              label="Rectangle"
             />
-            <ToolBtn 
-              active={activeTool === 'circle'} 
-              onClick={() => onToolChange('circle')} 
-              icon={<Circle size={18} />} 
-              label="Circle" 
+            <ToolBtn
+              active={activeTool === 'circle'}
+              onClick={() => onToolChange('circle')}
+              icon={<Circle size={18} />}
+              label="Circle"
             />
-            <ToolBtn 
-              active={activeTool === 'triangle'} 
-              onClick={() => onToolChange('triangle')} 
-              icon={<Triangle size={18} />} 
-              label="Triangle" 
+            <ToolBtn
+              active={activeTool === 'triangle'}
+              onClick={() => onToolChange('triangle')}
+              icon={<Triangle size={18} />}
+              label="Triangle"
             />
-            <ToolBtn 
-              active={activeTool === 'lighten'} 
-              onClick={() => onToolChange('lighten')} 
-              icon={<Sun size={18} />} 
-              label="Lighten" 
+            <ToolBtn
+              active={activeTool === 'lighten'}
+              onClick={() => onToolChange('lighten')}
+              icon={<Sun size={18} />}
+              label="Lighten"
             />
-            <ToolBtn 
-              active={activeTool === 'darken'} 
-              onClick={() => onToolChange('darken')} 
-              icon={<Moon size={18} />} 
-              label="Darken" 
+            <ToolBtn
+              active={activeTool === 'darken'}
+              onClick={() => onToolChange('darken')}
+              icon={<Moon size={18} />}
+              label="Darken"
             />
           </div>
         </section>
@@ -335,7 +335,7 @@ const Toolbar = React.memo(function Toolbar({
           <h3 className="text-xs font-bold text-text-subtle uppercase tracking-wider mb-3">Actions</h3>
           <div className="space-y-2">
             {hasSelection && !isPasting && (
-              <button 
+              <button
                 onClick={onCopySelection}
                 className="w-full flex items-center justify-center gap-2 px-6 py-2.5 bg-surface-hover hover:bg-surface text-white font-bold rounded-lg transition-colors border border-surface-border"
               >
@@ -369,7 +369,7 @@ const Toolbar = React.memo(function Toolbar({
                           backgroundSize: 'contain',
                           backgroundRepeat: 'no-repeat',
                           backgroundPosition: 'center',
-                          backgroundColor: '#1b1a1a',
+                          backgroundColor: '#0d0d1f',
                         }}
                       />
                       <button
@@ -389,7 +389,7 @@ const Toolbar = React.memo(function Toolbar({
                 </div>
               </div>
             )}
-            <button 
+            <button
               onClick={onSave}
               className="w-full flex items-center justify-center gap-2 px-6 py-2.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-lg transition-all shadow-sm shadow-primary/10"
             >
@@ -406,8 +406,8 @@ function ToolBtn({ active, onClick, icon, label }: { active: boolean, onClick: (
   return (
     <button
       onClick={onClick}
-      className={`flex flex-col items-center justify-center p-3 rounded-lg border transition-all ${active 
-        ? 'bg-primary text-white border-primary shadow-sm shadow-primary/10' 
+      className={`flex flex-col items-center justify-center p-3 rounded-lg border transition-all ${active
+        ? 'bg-primary text-white border-primary shadow-sm shadow-primary/10'
         : 'bg-surface text-text-muted border-surface-border hover:bg-surface-hover hover:text-foreground'}`}
     >
       {icon}

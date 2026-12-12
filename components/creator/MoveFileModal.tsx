@@ -65,7 +65,7 @@ export default function MoveFileModal({ fileName, fileCount, fileNames, currentF
                 autoFocus
                 type="text"
                 placeholder="e.g. textures/blocks"
-                className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                className="w-full bg-[#050510] border border-surface-border rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
                 value={newFolder}
                 onChange={(e) => setNewFolder(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleConfirm()}
@@ -82,7 +82,7 @@ export default function MoveFileModal({ fileName, fileCount, fileNames, currentF
                   className={`text-left px-3 py-2 rounded-lg text-xs transition-colors ${
                     !newFolder || newFolder === '/'
                       ? 'bg-primary text-white'
-                      : 'bg-[#0a0a0a] text-text-muted hover:bg-surface-hover hover:text-white'
+                      : 'bg-[#050510] text-text-muted hover:bg-surface-hover hover:text-white'
                   }`}
                 >
                   <Folder size={12} className="inline mr-1.5 opacity-50" />
@@ -95,7 +95,7 @@ export default function MoveFileModal({ fileName, fileCount, fileNames, currentF
                     className={`text-left px-3 py-2 rounded-lg text-xs transition-colors truncate ${
                       newFolder === folder
                         ? 'bg-primary text-white'
-                        : 'bg-[#0a0a0a] text-text-muted hover:bg-surface-hover hover:text-white'
+                        : 'bg-[#050510] text-text-muted hover:bg-surface-hover hover:text-white'
                     }`}
                   >
                     {folder}

@@ -18,7 +18,7 @@ import Link from "next/link";
 import { Home, AlertTriangle } from "lucide-react";
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center text-center p-4">
+    <div className="min-h-screen bg-[#050510] flex flex-col items-center justify-center text-center p-4">
       <div className="w-24 h-24 bg-surface rounded-full flex items-center justify-center mb-8 border border-surface-border">
         <AlertTriangle className="w-10 h-10 text-primary" />
       </div>

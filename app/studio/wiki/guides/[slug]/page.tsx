@@ -26,8 +26,8 @@ import GuideContentWrapper from '@/components/wiki/GuideContentWrapper';
 import GuideNavigation from '@/components/wiki/GuideNavigation';
 const GuideComponents: { [key: string]: React.LazyExoticComponent<() => React.ReactElement> } = {
   'starter-guide': lazy(() => import('@/components/guides/starter-guide')),
-  'bloxdforge-versions': lazy(() => import('@/components/guides/bloxdforge-versions')),
-  'why-choose-bloxdforge': lazy(() => import('@/components/guides/why-choose-bloxdforge')),
+  'planetbloxd-versions': lazy(() => import('@/components/guides/planetbloxd-versions')),
+  'why-choose-planetbloxd': lazy(() => import('@/components/guides/why-choose-planetbloxd')),
   'texture-guide': lazy(() => import('@/components/guides/texture-guide')),
   'modeling-guide': lazy(() => import('@/components/guides/modeling-guide')),
   'optimization-guide': lazy(() => import('@/components/guides/optimization-guide')),
@@ -56,18 +56,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: baseMetadata.title || guide.title,
       description: baseMetadata.description || guide.description,
       type: 'article',
-      url: `https://www.bloxdforge.com/studio/wiki/guides/${slug}`,
+      url: `https://planet-bloxd.vercel.app/studio/wiki/guides/${slug}`,
       images: ['/og-image.png'],
       publishedTime: guide.dateFull,
       modifiedTime: guide.dateFull,
-      authors: ['BloxdForge'],
+      authors: ['PlanetBloxd'],
     },
     twitter: {
       card: 'summary_large_image',
       title: baseMetadata.title || guide.title,
       description: baseMetadata.description || guide.description,
       images: ['/og-image.png'],
-      creator: '@bloxdforge',
+      creator: '@planetbloxd',
     },
   };
 }
@@ -97,23 +97,23 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     "dateModified": guide.dateFull,
     "author": {
       "@type": "Organization",
-      "name": "BloxdForge",
-      "url": "https://www.bloxdforge.com"
+      "name": "PlanetBloxd",
+      "url": "https://planet-bloxd.vercel.app"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "BloxdForge",
-      "url": "https://www.bloxdforge.com",
+      "name": "PlanetBloxd",
+      "url": "https://planet-bloxd.vercel.app",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.bloxdforge.com/logo.svg"
+        "url": "https://planet-bloxd.vercel.app/logo.svg"
       }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://www.bloxdforge.com/studio/wiki/guides/${slug}`
+      "@id": `https://planet-bloxd.vercel.app/studio/wiki/guides/${slug}`
     },
-    "image": "https://www.bloxdforge.com/og-image.png",
+    "image": "https://planet-bloxd.vercel.app/og-image.png",
     "keywords": guide.targetKeyword,
     "articleSection": guide.type === "blog" ? "Blog" : "Guides"
   };
@@ -125,33 +125,33 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://www.bloxdforge.com"
+        "item": "https://planet-bloxd.vercel.app"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Studio",
-        "item": "https://www.bloxdforge.com/studio"
+        "item": "https://planet-bloxd.vercel.app/studio"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Wiki",
-        "item": "https://www.bloxdforge.com/studio/wiki"
+        "item": "https://planet-bloxd.vercel.app/studio/wiki"
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": guide.title,
-        "item": `https://www.bloxdforge.com/studio/wiki/guides/${slug}`
+        "item": `https://planet-bloxd.vercel.app/studio/wiki/guides/${slug}`
       }
     ]
   };
   const faqSchema = FAQ_SCHEMAS[slug];
   const howToSchema = HOWTO_SCHEMAS[slug];
   return (
-    <div 
-      className="flex-1 overflow-y-auto h-full bg-[#0a0a0a] scroll-smooth relative" 
+    <div
+      className="flex-1 overflow-y-auto h-full bg-[#050510] scroll-smooth relative"
       id="guide-scroll-container"
     >
       <script
@@ -178,8 +178,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <div className="absolute inset-0 bg-linear-to-r from-primary/5 to-blue-500/5 opacity-50" />
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
         <div className="max-w-7xl mx-auto px-6 py-12 md:py-16 relative z-10">
-          <Link 
-            href="/studio/wiki" 
+          <Link
+            href="/studio/wiki"
             className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-white transition-colors mb-8 bg-black/40 backdrop-blur-sm px-4 py-2 rounded-full border border-white/5 hover:border-white/20"
           >
             <ChevronLeft size={16} />

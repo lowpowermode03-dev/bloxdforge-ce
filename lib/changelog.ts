@@ -29,6 +29,25 @@ export interface ChangelogEntry {
 }
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "v3.0.0",
+    date: "Dec 12, 2026",
+    type: "Major",
+    changes: {
+      added: [
+        "PlanetBloxd launches with a new space-inspired visual identity, responsive brand assets, refreshed Open Graph cards, and an updated installable app manifest.",
+        "Added Supabase integration scaffolding for the PlanetBloxd project, including a Workshop catalogue schema, public read access policies, health check, and local-data fallback.",
+        "Existing browser settings, creator projects, recommendations, and IndexedDB data are migrated from BloxdForge storage identifiers."
+      ],
+      improved: [
+        "The landing page, Studio, editor surfaces, and interactive states now share PlanetBloxd's violet-and-cyan design system.",
+        "Workshop and Studio metadata, canonicals, sitemap, robots rules, and share cards now use the PlanetBloxd deployment URL."
+      ],
+      changed: [
+        "BloxdForge is now PlanetBloxd. Previous guide links and domains redirect to the new brand destinations."
+      ]
+    }
+  },
+  {
     version: "v2.0.0",
     date: "Sep 21, 2026",
     type: "Major",

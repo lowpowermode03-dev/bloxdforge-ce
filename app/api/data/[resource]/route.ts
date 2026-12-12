@@ -17,7 +17,9 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
-export const revalidate = false;
+import { createPublicServerClient } from '@/lib/supabase/public-server';
+import { toWorkshopItem, type WorkshopAssetRow, type WorkshopAssetType } from '@/lib/supabase/workshop';
+export const dynamic = 'force-dynamic';
 export function generateStaticParams() {
   return [
     { resource: 'builds' },
@@ -31,6 +33,27 @@ export function generateStaticParams() {
 export async function GET(req: Request, { params }: { params: Promise<{ resource: string }> }) {
   const { resource } = await params;
   const safeResource = resource.replace(/[^a-zA-Z0-9._-]/g, '');
+  // Prefer PlanetBloxd Supabase Workshop rows when configured. Keep the
+  // local JSON bundle as a no-setup fallback for Community Edition.
+  if (safeResource === 'builds' || safeResource === 'textures' || safeResource === 'scripts-list') {
+    const supabase = createPublicServerClient();
+    if (supabase) {
+      const type: WorkshopAssetType = safeResource === 'builds' ? 'schematic' : safeResource === 'textures' ? 'texture' : 'script';
+      const { data, error } = await supabase
+        .from('workshop_assets')
+        .select('*')
+        .eq('type', type)
+        .order('created_at', { ascending: false });
+      if (!error && data && data.length > 0) {
+        return NextResponse.json(data.map((row) => toWorkshopItem(row as WorkshopAssetRow)), {
+          headers: {
+            'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+            'CDN-Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+          },
+        });
+      }
+    }
+  }
   try {
     const extensions = ['.json', '.txt', ''];
     let fileBytes: Uint8Array<ArrayBuffer> | null = null;
@@ -49,6 +72,22 @@ export async function GET(req: Request, { params }: { params: Promise<{ resource
       }
     }
     if (!fileBytes) {
+      // Community Edition distributions may omit hosted data bundles.
+      // Return a stable empty catalogue for known resources so Workshop
+      // views can render their designed empty states without 404 errors.
+      if (['builds', 'textures', 'scripts-list', 'wiki'].includes(safeResource)) {
+        return NextResponse.json([], {
+          headers: {
+            'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+            'CDN-Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
+          },
+        });
+      }
+      if (safeResource === 'textures.txt') {
+        return new NextResponse('', {
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        });
+      }
       return new NextResponse('Not found', { status: 404 });
     }
     return new NextResponse(fileBytes, {

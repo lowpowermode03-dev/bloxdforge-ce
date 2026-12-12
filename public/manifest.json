@@ -1,48 +1,34 @@
 {
-  "name": "BloxdForge Studio - Bloxd.io Tools & Mods",
-  "short_name": "BloxdForge",
-  "description": "The ultimate utility suite for Bloxd.io. Create texture packs, write scripts with AI, and download community mods. Free browser-based tools for builders and players.",
+  "name": "PlanetBloxd \u2014 Bloxd.io Creator Studio",
+  "short_name": "PlanetBloxd",
+  "description": "Your Planet. Your Rules. Create, remix, and share worlds, textures, scripts, and community assets for Bloxd.io.",
   "start_url": "/studio",
-  "scope": "/studio",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#ff6b39",
+  "background_color": "#050510",
+  "theme_color": "#7c5cff",
   "orientation": "any",
-  "categories": ["games", "utilities", "entertainment", "productivity"],
+  "categories": [
+    "games",
+    "utilities",
+    "entertainment",
+    "productivity"
+  ],
   "lang": "en-US",
   "dir": "ltr",
   "iarc_rating_id": "",
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/logo.svg",
+      "src": "/logo.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/logo.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
       "src": "/logo.svg",
-      "sizes": "96x96",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/logo.svg",
-      "sizes": "72x72",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/logo.svg",
-      "sizes": "48x48",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "screenshots": [
@@ -51,7 +37,7 @@
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "BloxdForge Studio Interface"
+      "label": "PlanetBloxd Studio Interface"
     }
   ],
   "shortcuts": [
@@ -60,21 +46,36 @@
       "short_name": "Workshop",
       "description": "Browse community mods and assets",
       "url": "/studio/workshop",
-      "icons": [{ "src": "/logo.svg", "sizes": "96x96" }]
+      "icons": [
+        {
+          "src": "/logo.svg",
+          "sizes": "96x96"
+        }
+      ]
     },
     {
       "name": "Texture Creator",
       "short_name": "Creator",
       "description": "Create custom texture packs",
       "url": "/studio/creator",
-      "icons": [{ "src": "/logo.svg", "sizes": "96x96" }]
+      "icons": [
+        {
+          "src": "/logo.svg",
+          "sizes": "96x96"
+        }
+      ]
     },
     {
       "name": "Wiki & Guides",
       "short_name": "Wiki",
       "description": "Learn Bloxd.io strategies",
       "url": "/studio/wiki",
-      "icons": [{ "src": "/logo.svg", "sizes": "96x96" }]
+      "icons": [
+        {
+          "src": "/logo.svg",
+          "sizes": "96x96"
+        }
+      ]
     }
   ],
   "related_applications": [],

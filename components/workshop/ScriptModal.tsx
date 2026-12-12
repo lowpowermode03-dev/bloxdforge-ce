@@ -57,7 +57,7 @@ export default function ScriptModal({ isOpen, onClose, script }: ScriptModalProp
   };
   const handleOpenInEditor = () => {
     if (script) {
-        localStorage.setItem("bloxdforge_current_script", script.code);
+        localStorage.setItem("planetbloxd_current_script", script.code);
         onClose();
         router.push('/studio/world-tools');
         toast.success("Script loaded into editor!");
@@ -87,7 +87,7 @@ export default function ScriptModal({ isOpen, onClose, script }: ScriptModalProp
         aria-labelledby="script-modal-title"
       >
         <div className="order-2 md:order-1 w-full md:w-[350px] bg-surface flex flex-col border-t md:border-t-0 md:border-r border-surface-border overflow-hidden flex-shrink-0">
-          <div className="relative aspect-video w-full bg-[#0a0a0a] border-b border-surface-border shrink-0 hidden md:block">
+          <div className="relative aspect-video w-full bg-[#050510] border-b border-surface-border shrink-0 hidden md:block">
             {script.img ? (
               <Image 
                 loader={imageKitLoader}
@@ -178,7 +178,7 @@ export default function ScriptModal({ isOpen, onClose, script }: ScriptModalProp
              <SyntaxHighlighter
                language="javascript"
                style={vscDarkPlus}
-               customStyle={{ margin: 0, padding: '1.5rem', background: '#141313', fontSize: '13px', minHeight: '100%' }}
+               customStyle={{ margin: 0, padding: '1.5rem', background: '#050510', fontSize: '13px', minHeight: '100%' }}
                showLineNumbers
              >
                {script.code}

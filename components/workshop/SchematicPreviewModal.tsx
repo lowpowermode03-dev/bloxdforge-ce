@@ -98,7 +98,7 @@ function RateLimitDisplay({ retryAfter }: { retryAfter: number }) {
         <p className="text-sm text-text-muted mb-4">
           Too many schematic conversion requests. Please wait before trying again.
         </p>
-        <div className="bg-[#0a0a0a] rounded-lg p-4 mb-4">
+        <div className="bg-[#050510] rounded-lg p-4 mb-4">
           <div className="text-3xl font-mono font-bold text-primary">
             {Math.floor(countdown / 60)}:{(countdown % 60).toString().padStart(2, '0')}
           </div>
@@ -181,7 +181,7 @@ export default function SchematicPreviewModal({ isOpen, onClose, schematic }: Sc
   }, [isOpen, isMobile]);
   useEffect(() => {
     if (isOpen) {
-      const hasSeen = localStorage.getItem('bloxdforge_schematic_beta_seen');
+      const hasSeen = localStorage.getItem('planetbloxd_schematic_beta_seen');
       if (!hasSeen) {
         setShowBetaDisclaimer(true);
       }
@@ -190,7 +190,7 @@ export default function SchematicPreviewModal({ isOpen, onClose, schematic }: Sc
     }
   }, [isOpen]);
   const dismissDisclaimer = () => {
-    localStorage.setItem('bloxdforge_schematic_beta_seen', 'true');
+    localStorage.setItem('planetbloxd_schematic_beta_seen', 'true');
     setShowBetaDisclaimer(false);
   };
   const handleShare = () => {

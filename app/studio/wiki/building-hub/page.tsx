@@ -28,12 +28,12 @@ export const metadata: Metadata = {
     'bloxd.io gameplay guide',
   ],
   alternates: {
-    canonical: 'https://www.bloxdforge.com/studio/wiki/building-hub',
+    canonical: 'https://planet-bloxd.vercel.app/studio/wiki/building-hub',
   },
   openGraph: {
     title: 'Building Hub - Master Bloxd.io Construction & Survival',
     description: 'Master building, survival, and combat in Bloxd.io with comprehensive guides and strategies.',
-    url: 'https://www.bloxdforge.com/studio/wiki/building-hub',
+    url: 'https://planet-bloxd.vercel.app/studio/wiki/building-hub',
     type: 'website',
   },
 };
@@ -73,7 +73,7 @@ const guides = [
 ];
 export default function BuildingHub() {
   return (
-    <div className="flex-1 overflow-y-auto h-full bg-[#0a0a0a] scroll-smooth">
+    <div className="flex-1 overflow-y-auto h-full bg-[#050510] scroll-smooth">
       <div className="relative bg-background border-b border-surface-border">
         <div className="absolute inset-0 bg-linear-to-r from-primary/5 to-yellow-500/5 opacity-50" />
         <div className="max-w-7xl mx-auto px-6 py-12 md:py-16 relative z-10">

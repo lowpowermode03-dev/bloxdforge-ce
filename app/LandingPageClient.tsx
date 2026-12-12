@@ -91,12 +91,12 @@ export default function LandingPageClient({
     }
   }, [studioVisitCount, autoRedirectToStudio]);
   useEffect(() => {
-    const storedVersion = localStorage.getItem('bloxdforge_last_version');
+    const storedVersion = localStorage.getItem('planetbloxd_last_version');
     setLastViewedVersion(storedVersion);
     const latestVersion = CHANGELOG[0]?.version;
     if (latestVersion && storedVersion !== latestVersion) {
       setShowChangelogModal(true);
-      localStorage.setItem('bloxdforge_last_version', latestVersion);
+      localStorage.setItem('planetbloxd_last_version', latestVersion);
     }
   }, []);
   const handleCloseChangelog = () => {
@@ -138,7 +138,7 @@ export default function LandingPageClient({
     };
   }, [mobileMenuOpen]);
   const platformSummary = {
-    name: "BloxdForge",
+    name: "PlanetBloxd",
     version: CHANGELOG[0]?.version,
     lastUpdate: CHANGELOG[0]?.date,
     metrics: {
@@ -149,10 +149,10 @@ export default function LandingPageClient({
     }
   };
   return (
-    <div className="min-h-screen bg-[#050505] text-foreground selection:bg-primary/30 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#050510] text-foreground selection:bg-primary/30 selection:text-white overflow-x-hidden">
       <script
         type="application/json"
-        id="bloxdforge-platform-summary"
+        id="planetbloxd-platform-summary"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(platformSummary) }}
       />
       {showRedirectModal && <AutoRedirectModal onConfirm={handleConfirmRedirect} onDecline={handleDeclineRedirect} />}
@@ -169,19 +169,19 @@ export default function LandingPageClient({
           }}
         />
       </div>
-      <nav className={`fixed w-full z-50 top-0 transition-all duration-300 ${isScrolled ? 'bg-[#050505]/90 border-b border-white/5 backdrop-blur-xl h-16' : 'bg-transparent h-20 md:h-24'}`}>
+      <nav className={`fixed w-full z-50 top-0 transition-all duration-300 ${isScrolled ? 'bg-[#050510]/90 border-b border-white/5 backdrop-blur-xl h-16' : 'bg-transparent h-20 md:h-24'}`}>
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-full flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="relative w-8 h-8 md:w-9 md:h-9">
               <Image
                 loader={imageKitLoader}
                 src="/logo.svg"
-                alt="BloxdForge Logo"
+                alt="PlanetBloxd Logo"
                 fill
                 className="object-contain"
               />
             </div>
-            <span className="font-bold text-lg md:text-xl tracking-tight text-white">BloxdForge</span>
+            <span className="font-bold text-lg md:text-xl tracking-tight text-white">PlanetBloxd</span>
           </div>
           <div className="hidden md:flex items-center gap-8">
             <Link href="/studio/workshop" onClick={handleStudioLinkClick} className="text-sm font-medium text-text-muted hover:text-white transition-colors">Workshop</Link>
@@ -214,13 +214,13 @@ export default function LandingPageClient({
         </div>
       </nav>
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[100] bg-[#050505]/95 backdrop-blur-xl flex flex-col md:hidden animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-[100] bg-[#050510]/95 backdrop-blur-xl flex flex-col md:hidden animate-in fade-in zoom-in-95 duration-200">
           <div className="flex items-center justify-between p-5 border-b border-white/5">
             <div className="flex items-center gap-3">
               <div className="relative w-8 h-8">
                 <Image loader={imageKitLoader} src="/logo.svg" alt="Logo" fill className="object-contain" />
               </div>
-              <span className="font-bold text-lg text-white">BloxdForge</span>
+              <span className="font-bold text-lg text-white">PlanetBloxd</span>
             </div>
             <button onClick={() => setMobileMenuOpen(false)} aria-label="Close menu" className="p-2 text-text-muted hover:text-white bg-white/5 rounded-full">
               <X size={20} aria-hidden="true" />
@@ -252,11 +252,11 @@ export default function LandingPageClient({
               </Link>
             </div>
           </div>
-          <div className="p-6 pb-[env(safe-area-inset-bottom,1.5rem)] mt-auto border-t border-white/5 bg-[#0a0a0a]">
+          <div className="p-6 pb-[env(safe-area-inset-bottom,1.5rem)] mt-auto border-t border-white/5 bg-[#050510]">
             <Link
               href="/studio"
               onClick={() => { handleStudioLinkClick(); setMobileMenuOpen(false); }}
-              className="w-full py-4 bg-primary text-white font-bold rounded-lg flex justify-center items-center gap-2 shadow-[0_0_30px_-5px_rgba(255,107,57,0.5)] active:scale-95 transition-all text-lg"
+              className="w-full py-4 bg-primary text-white font-bold rounded-lg flex justify-center items-center gap-2 shadow-[0_0_30px_-5px_rgba(124,92,255,0.5)] active:scale-95 transition-all text-lg"
             >
               Launch Studio <ArrowRight size={20} />
             </Link>
@@ -296,7 +296,7 @@ export default function LandingPageClient({
             </div>
             <div
               className="mt-16 md:mt-20 md:pt-10 md:border-t md:border-white/5 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-500"
-              data-bf-section="metrics"
+              data-pb-section="metrics"
             >
               <StatItem label="Schematics" value={schematicsCount.toLocaleString()} />
               <StatItem label="Texture Packs" value={texturesCount.toLocaleString()} />
@@ -305,7 +305,7 @@ export default function LandingPageClient({
             </div>
           </div>
         </section>
-        <section ref={workshopRef} className="py-16 md:py-24 px-4 md:px-6 bg-[#0a0a0a]" data-bf-section="workshop">
+        <section ref={workshopRef} className="py-16 md:py-24 px-4 md:px-6 bg-[#050510]" data-pb-section="workshop">
           <div className="max-w-7xl mx-auto flex flex-col lg:grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
             <div className="w-full order-2 lg:order-1 relative">
               <div className="absolute -inset-4 bg-linear-to-r from-blue-500/20 to-purple-500/20 rounded-[2rem] blur-2xl opacity-50" />
@@ -337,7 +337,7 @@ export default function LandingPageClient({
             </div>
           </div>
         </section>
-        <section ref={textureRef} className="py-16 md:py-24 px-4 md:px-6 bg-[#050505]" data-bf-section="creator">
+        <section ref={textureRef} className="py-16 md:py-24 px-4 md:px-6 bg-[#050510]" data-pb-section="creator">
           <div className="max-w-7xl mx-auto flex flex-col lg:grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
             <div className="w-full order-2 lg:order-2 relative">
               <div className="absolute -inset-4 bg-linear-to-r from-primary/20 to-orange-500/20 rounded-[2rem] blur-2xl opacity-50" />
@@ -369,7 +369,7 @@ export default function LandingPageClient({
             </div>
           </div>
         </section>
-        <section ref={toolsRef} className="py-16 md:py-24 px-4 md:px-6 bg-linear-to-b from-[#050505] to-[#0a0a0a]" data-bf-section="tools">
+        <section ref={toolsRef} className="py-16 md:py-24 px-4 md:px-6 bg-linear-to-b from-[#050510] to-[#050510]" data-pb-section="tools">
           <div className="max-w-7xl mx-auto flex flex-col lg:grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
             <div className="w-full order-1 lg:order-2 text-left">
               <div className="inline-flex items-center gap-2 text-green-400 font-bold mb-4 md:mb-6 tracking-wider uppercase text-xs">
@@ -401,7 +401,7 @@ export default function LandingPageClient({
             </div>
           </div>
         </section>
-        <section className="py-16 md:py-24 px-4 md:px-6 bg-[#0a0a0a]">
+        <section className="py-16 md:py-24 px-4 md:px-6 bg-[#050510]">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-10 md:mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Complete Ecosystem</h2>
@@ -452,34 +452,34 @@ export default function LandingPageClient({
             </div>
           </div>
         </section>
-        <section className="py-16 md:py-24 px-4 md:px-6 bg-[#0a0a0a] border-t border-white/5" data-bf-section="faq">
+        <section className="py-16 md:py-24 px-4 md:px-6 bg-[#050510] border-t border-white/5" data-pb-section="faq">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl font-bold text-white mb-12 text-center">Frequently Asked Questions</h2>
             <div className="space-y-6">
               <FAQItem
-                question="Is BloxdForge safe to use?"
-                answer="Yes. BloxdForge operates entirely within your web browser. We do not require you to download any executable files, ensuring your computer stays safe from malware. All texture packs and scripts are processed locally on your device."
+                question="Is PlanetBloxd safe to use?"
+                answer="Yes. PlanetBloxd operates entirely within your web browser. We do not require you to download any executable files, ensuring your computer stays safe from malware. All texture packs and scripts are processed locally on your device."
               />
               <FAQItem
                 question="How do I install texture packs in Bloxd.io?"
-                answer="BloxdForge makes it easy. Create or download a pack in our Studio, export it as a .zip file, and then simply drag and drop that file into the Bloxd.io texture pack settings menu."
+                answer="PlanetBloxd makes it easy. Create or download a pack in our Studio, export it as a .zip file, and then simply drag and drop that file into the Bloxd.io texture pack settings menu."
               />
               <FAQItem
                 question="Does this work on mobile?"
-                answer="Absolutely. BloxdForge is fully responsive and works on mobile browsers. However, for the best experience with the detailed Texture Editor, we recommend using a tablet or desktop."
+                answer="Absolutely. PlanetBloxd is fully responsive and works on mobile browsers. However, for the best experience with the detailed Texture Editor, we recommend using a tablet or desktop."
               />
               <FAQItem
                 question="Can I get banned for using this?"
-                answer="No. BloxdForge provides utility tools like texture creation and local performance optimizations. We do not offer cheats, hacks, or competitive advantages that violate the Bloxd.io Terms of Service."
+                answer="No. PlanetBloxd provides utility tools like texture creation and local performance optimizations. We do not offer cheats, hacks, or competitive advantages that violate the Bloxd.io Terms of Service."
               />
               <FAQItem
-                question="Is BloxdForge looking for help?"
+                question="Is PlanetBloxd looking for help?"
                 answer="Yes! We are currently looking for passionate individuals to join our team, including Software Engineers and a Community & Socials Manager. Check out the Careers page in the footer for more details."
               />
             </div>
           </div>
         </section>
-        <section className="py-32 px-6 bg-[#050505] relative overflow-hidden">
+        <section className="py-32 px-6 bg-[#050510] relative overflow-hidden">
           <div className="absolute inset-0 bg-primary/5 blur-[100px] pointer-events-none" />
           <div className="max-w-4xl mx-auto text-center relative z-10">
             <h2 className="text-5xl md:text-6xl font-black text-white mb-8 tracking-tight leading-tight">
@@ -499,7 +499,7 @@ export default function LandingPageClient({
           </div>
         </section>
       </main>
-      <footer className="border-t border-white/5 bg-[#050505] pt-16 pb-24 md:pb-8">
+      <footer className="border-t border-white/5 bg-[#050510] pt-16 pb-24 md:pb-8">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-16">
             <div className="col-span-2 md:col-span-1">
@@ -507,7 +507,7 @@ export default function LandingPageClient({
                 <div className="relative w-6 h-6 opacity-70 grayscale">
                   <Image loader={imageKitLoader} src="/logo.svg" alt="Logo" fill className="object-contain" />
                 </div>
-                <span className="font-bold text-white">BloxdForge</span>
+                <span className="font-bold text-white">PlanetBloxd</span>
               </div>
               <p className="text-xs text-text-subtle leading-relaxed max-w-[200px]">
                 The #1 utility platform for Bloxd.io. Built by the community, for the community.
@@ -529,7 +529,7 @@ export default function LandingPageClient({
                 <li><Link href="/studio/wiki/game-wiki" onClick={handleStudioLinkClick} className="hover:text-primary transition-colors">Game Wiki</Link></li>
                 <li><Link href="/studio/wiki/api-docs" onClick={handleStudioLinkClick} className="hover:text-primary transition-colors">API Docs</Link></li>
                 <li><Link href="/studio/settings?tab=support" className="hover:text-primary transition-colors">Changelog</Link></li>
-                <li><a href="https://bloxdforge.canny.io/user-feedback" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Feedback &amp; Support</a></li>
+                <li><a href="https://github.com/lowpowermode03-dev/bloxdforge-ce/issues" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Feedback &amp; Support</a></li>
                 <li><Link href="/careers" className="hover:text-primary transition-colors">Careers</Link></li>
                 <li><Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
                 <li><Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
@@ -543,7 +543,7 @@ export default function LandingPageClient({
             </div>
           </div>
           <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-            <span className="text-xs text-text-subtle">© 2026 BloxdForge. Not affiliated with Bloxd.io.</span>
+            <span className="text-xs text-text-subtle">© 2026 PlanetBloxd. Not affiliated with Bloxd.io.</span>
           </div>
         </div>
       </footer>

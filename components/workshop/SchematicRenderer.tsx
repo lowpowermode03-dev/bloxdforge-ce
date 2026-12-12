@@ -784,7 +784,7 @@ export default function SchematicRenderer({ data, showFps }: { data: ParsedBloxd
   const showProgress = isProcessing || (meshProgress > 0 && meshProgress < 1);
   if (!data) return null;
   return (
-    <div className="relative w-full h-full bg-[#0a0a0a]" style={{ touchAction: 'none' }}>
+    <div className="relative w-full h-full bg-[#050510]" style={{ touchAction: 'none' }}>
         {showProgress && (
             <div className="absolute inset-0 flex items-center justify-center z-50 bg-black/50 text-white flex-col gap-2 pointer-events-none">
                 <p>{isProcessing ? `Generating Texture Atlas (${Math.round(atlasProgress * 100)}%)...` : 'Building 3D Mesh...'}</p>

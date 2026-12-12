@@ -754,7 +754,7 @@ const EditorCanvas = React.memo(forwardRef<EditorCanvasApi, EditorCanvasProps>((
   return (
     <div 
       ref={containerRef}
-      className="flex-1 bg-[#0a0a0a] overflow-hidden relative cursor-crosshair h-full select-none"
+      className="flex-1 bg-[#050510] overflow-hidden relative cursor-crosshair h-full select-none"
       onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}

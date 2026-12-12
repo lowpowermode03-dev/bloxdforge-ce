@@ -34,7 +34,7 @@ const CustomNumberInput = ({ value, onChange }: { value: number, onChange: (val:
                 type="number"
                 value={value}
                 onChange={handleChange}
-                className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white pr-8 placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                className="w-full bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white pr-8 placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 placeholder="16" 
                 min="1"
             />
@@ -164,7 +164,7 @@ export default function NewFileModal({ onClose }: NewFileModalProps) {
             </div>
             <div className="rounded-lg border border-blue-500/30 bg-blue-500/10 p-3 text-left">
               <p className="text-sm font-semibold text-blue-300">Want to add a 3D model?</p>
-              <p className="text-xs text-gray-300 mt-1">Use <span className="font-semibold">Import File</span> in the left panel and select a <span className="font-mono">.glb</span> file. BloxdForge auto-places it in the <span className="font-mono">models/</span> folder.</p>
+              <p className="text-xs text-gray-300 mt-1">Use <span className="font-semibold">Import File</span> in the left panel and select a <span className="font-mono">.glb</span> file. PlanetBloxd auto-places it in the <span className="font-mono">models/</span> folder.</p>
             </div>
           </div>
         );
@@ -177,7 +177,7 @@ export default function NewFileModal({ onClose }: NewFileModalProps) {
                   autoFocus
                   type="text" 
                   placeholder="e.g., stone, diamond_sword..." 
-                    className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                    className="w-full bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
                   value={textureName}
                   onChange={handleTextureNameChange}
                   onKeyDown={handleTextureNameKeyDown}
@@ -220,7 +220,7 @@ export default function NewFileModal({ onClose }: NewFileModalProps) {
                     autoFocus
                     type="text" 
                     placeholder="e.g., my-styles" 
-                  className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                  className="w-full bg-[#050510] border border-surface-border rounded-lg px-3 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
                     value={cssName}
                     onChange={e => setCssName(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && handleCssNameSubmit()}

@@ -1,0 +1,31 @@
+{
+  "name": "PlanetBloxd \u2014 Bloxd.io Creator Studio",
+  "short_name": "PlanetBloxd",
+  "description": "Your Planet. Your Rules. Create, remix, and share worlds, textures, scripts, and community assets for Bloxd.io.",
+  "start_url": "/studio",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050510",
+  "theme_color": "#7c5cff",
+  "orientation": "any",
+  "categories": [
+    "games",
+    "utilities",
+    "entertainment",
+    "productivity"
+  ],
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

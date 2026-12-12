@@ -26,7 +26,7 @@ export async function generateProxyUrl(targetUrl: string, filename?: string): Pr
   if (filename) {
     const { wasSanitized } = sanitizeFileName(filename.split('.')[0]);
     if (wasSanitized && !useSettingsStore.getState().hasSeenSanitizationWarning) {
-      window.dispatchEvent(new CustomEvent('bf-show-sanitization-warning'));
+      window.dispatchEvent(new CustomEvent('pb-show-sanitization-warning'));
       useSettingsStore.getState().setHasSeenSanitizationWarning(true);
     }
   }

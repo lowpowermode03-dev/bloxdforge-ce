@@ -47,7 +47,7 @@ export default function RenameScriptTabModal({ currentName, onConfirm, onCancel 
               autoFocus
               type="text"
               placeholder="e.g. My Script"
-              className="w-full bg-[#0a0a0a] border border-surface-border rounded-lg px-4 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+              className="w-full bg-[#050510] border border-surface-border rounded-lg px-4 py-2.5 text-sm text-white placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
               value={value}
               onChange={(e) => setValue(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleConfirm()}

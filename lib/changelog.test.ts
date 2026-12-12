@@ -70,8 +70,8 @@ describe('changelog', () => {
       expect(firstVersion).toMatch(/^v\d+\.\d+\.\d+$/);
     }
   });
-  it('should have the latest entry with version v2.0.0', () => {
-    expect(CHANGELOG[0].version).toBe('v2.0.0');
+  it('should have the latest entry with version v3.0.0', () => {
+    expect(CHANGELOG[0].version).toBe('v3.0.0');
   });
   it('should have at least one change in each entry', () => {
     CHANGELOG.forEach((entry) => {

@@ -98,7 +98,7 @@ export default function PlayClient() {
     } catch (e) {
       console.error("Failed to parse data from localStorage", e);
     }
-    const hasSeenOnboarding = localStorage.getItem('bloxdforge_play_onboarding');
+    const hasSeenOnboarding = localStorage.getItem('planetbloxd_play_onboarding');
     if (!hasSeenOnboarding) {
       setShowOnboarding(true);
     } else {
@@ -131,7 +131,7 @@ export default function PlayClient() {
   const finishOnboarding = () => {
     setShowOnboarding(false);
     setIsSidebarOpen(true);
-    localStorage.setItem('bloxdforge_play_onboarding', 'true');
+    localStorage.setItem('planetbloxd_play_onboarding', 'true');
   };
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
   const toggleFloating = (toolId: string) => {
@@ -272,12 +272,12 @@ export default function PlayClient() {
           )}
         </div>
         {!actionButton && !isWindowOnly && isActive && !isFloating && (
-          <div className={clsx("border-t border-surface-border bg-[#0a0a0a]", noPadding ? "h-[600px]" : "p-4")}>
+          <div className={clsx("border-t border-surface-border bg-[#050510]", noPadding ? "h-[600px]" : "p-4")}>
             {children}
           </div>
         )}
         {!actionButton && isFloating && (
-          <div className="px-4 py-3 border-t border-surface-border bg-[#0a0a0a] text-xs text-text-subtle italic flex justify-center items-center gap-2">
+          <div className="px-4 py-3 border-t border-surface-border bg-[#050510] text-xs text-text-subtle italic flex justify-center items-center gap-2">
             <AppWindow size={12} /> Opened in floating window
           </div>
         )}
@@ -306,7 +306,7 @@ export default function PlayClient() {
           initialY={windowPositions[toolId]?.y || 100}
           onDragEnd={(x, y) => handleWindowDragEnd(toolId, x, y)}
           className={toolId === 'script' ? 'w-[90vw] md:w-[850px] h-[80vh] md:h-[650px]' : 'w-80'}
-          contentClassName={toolId === 'script' ? 'p-0 h-[calc(100%-41px)] bg-[#0a0a0a] overflow-hidden' : undefined}
+          contentClassName={toolId === 'script' ? 'p-0 h-[calc(100%-41px)] bg-[#050510] overflow-hidden' : undefined}
         >
           {toolId === 'coords' && (
             <CoordsContent

@@ -207,7 +207,7 @@ export default function TexturePreview({ textures, skybox }: BloxdIslandProps) {
     };
   }, [skybox]);
   return (
-    <div className="w-full h-full bg-[#0a0a0a] overflow-hidden">
+    <div className="w-full h-full bg-[#050510] overflow-hidden">
       <Canvas
         camera={{ position: [8, 8, 8], fov: 50 }}
         dpr={[1, 2]}
