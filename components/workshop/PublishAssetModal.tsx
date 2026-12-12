@@ -68,7 +68,7 @@ export default function PublishAssetModal({ onClose, onPublished }: PublishAsset
     setLoading(true);
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
-      options: { emailRedirectTo: "https://planet-bloxd.vercel.app/studio/workshop?publish=1" },
+      options: { emailRedirectTo: "https://planet-bloxd.vercel.app/studio/workshop" },
     });
     setLoading(false);
     if (error) {
