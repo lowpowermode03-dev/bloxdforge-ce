@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { X, Upload, Loader2, Mail, PackagePlus } from "lucide-react";
 import toast from "react-hot-toast";
@@ -32,7 +33,6 @@ export default function PublishAssetModal({ onClose, onPublished }: PublishAsset
   const [description, setDescription] = useState("");
   const [tags, setTags] = useState("");
   const [file, setFile] = useState<File | null>(null);
-  const [email, setEmail] = useState("");
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -56,26 +56,6 @@ export default function PublishAssetModal({ onClose, onPublished }: PublishAsset
     setType(nextType);
     setFile(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
-  };
-
-  const handleSignIn = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const supabase = createClient();
-    if (!supabase) {
-      setMessage("Workshop publishing needs Supabase configured. Please try again later.");
-      return;
-    }
-    setLoading(true);
-    const { error } = await supabase.auth.signInWithOtp({
-      email: email.trim(),
-      options: { emailRedirectTo: `${window.location.origin}/studio/workshop?publish=1` },
-    });
-    setLoading(false);
-    if (error) {
-      setMessage(error.message);
-      return;
-    }
-    setMessage("Check your email for a secure sign-in link. After signing in, reopen Publish and choose your file.");
   };
 
   const handlePublish = async (event: FormEvent<HTMLFormElement>) => {
@@ -176,16 +156,13 @@ export default function PublishAssetModal({ onClose, onPublished }: PublishAsset
         </div>
 
         {!userEmail ? (
-          <form className="space-y-4" onSubmit={handleSignIn}>
-            <p className="text-sm text-text-muted">Sign in with an email link to publish files to the public Workshop.</p>
-            <label className="block text-xs font-semibold text-text-muted">Email address
-              <input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="mt-1.5 w-full rounded-lg border border-surface-border bg-surface-hover px-3 py-2.5 text-sm text-white outline-none focus:border-primary" placeholder="you@example.com" />
-            </label>
-            {message && <p className="text-sm text-primary" role="status">{message}</p>}
-            <button disabled={loading} className="w-full flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">
-              {loading ? <Loader2 size={16} className="animate-spin" /> : <Mail size={16} />} Email me a sign-in link
-            </button>
-          </form>
+          <div className="space-y-4">
+            <p className="text-sm text-text-muted">Sign in or create a PlanetBloxd account to publish files to the public Workshop.</p>
+            <Link href="/login?next=%2Fstudio%2Fworkshop" onClick={onClose} className="w-full flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white hover:brightness-110 transition">
+              <Mail size={16} /> Sign in / Create account
+            </Link>
+            <p className="text-xs text-text-subtle">You’ll return to the Workshop after signing in. Then choose Publish asset to continue.</p>
+          </div>
         ) : (
           <form className="space-y-4" onSubmit={handlePublish}>
             <p className="text-xs text-text-subtle">Publishing as <span className="text-white">{userEmail}</span></p>
