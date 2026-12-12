@@ -6,8 +6,9 @@ URL: https://rubkszgqpjjlsbadoxur.supabase.co
 ## 1. Create the schema
 
 1. Open the Supabase Dashboard → **SQL Editor** → **New query**.
-2. Paste `migrations/001_planetbloxd_init.sql` and **Run**.
-3. (Optional) Run `seed.sql` for sample Workshop rows.
+2. Paste `migrations/001_planetbloxd_init.sql` and **Run** if the base schema is not already installed.
+3. Run `migrations/002_workshop_publishing.sql` to enable authenticated Workshop submissions, shader ZIPs, and the public file bucket.
+4. (Optional) Run `seed.sql` for sample Workshop rows.
 
 Or with the Supabase CLI:
 
