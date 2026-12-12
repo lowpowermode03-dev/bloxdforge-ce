@@ -26,6 +26,7 @@ export function generateStaticParams() {
     { resource: 'textures' },
     { resource: 'textures.txt' },
     { resource: 'scripts-list' },
+    { resource: 'shaders' },
     { resource: 'wiki' }
   ];
 }
@@ -35,10 +36,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ resource
   const safeResource = resource.replace(/[^a-zA-Z0-9._-]/g, '');
   // Prefer PlanetBloxd Supabase Workshop rows when configured. Keep the
   // local JSON bundle as a no-setup fallback for Community Edition.
-  if (safeResource === 'builds' || safeResource === 'textures' || safeResource === 'scripts-list') {
+  if (safeResource === 'builds' || safeResource === 'textures' || safeResource === 'scripts-list' || safeResource === 'shaders') {
     const supabase = createPublicServerClient();
     if (supabase) {
-      const type: WorkshopAssetType = safeResource === 'builds' ? 'schematic' : safeResource === 'textures' ? 'texture' : 'script';
+      const type: WorkshopAssetType = safeResource === 'builds' ? 'schematic' : safeResource === 'textures' ? 'texture' : safeResource === 'shaders' ? 'shader' : 'script';
       const { data, error } = await supabase
         .from('workshop_assets')
         .select('*')
@@ -75,7 +76,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ resource
       // Community Edition distributions may omit hosted data bundles.
       // Return a stable empty catalogue for known resources so Workshop
       // views can render their designed empty states without 404 errors.
-      if (['builds', 'textures', 'scripts-list', 'wiki'].includes(safeResource)) {
+      if (['builds', 'textures', 'scripts-list', 'shaders', 'wiki'].includes(safeResource)) {
         return NextResponse.json([], {
           headers: {
             'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',

@@ -18,7 +18,7 @@ import type { Metadata } from 'next';
 import WorkshopClient from './WorkshopClient';
 export const metadata: Metadata = {
   title: 'Community Workshop',
-  description: 'Browse and download thousands of community-made schematics, texture packs, and scripts for Bloxd.io.',
+  description: 'Share and download community schematics, texture packs, scripts, and shader ZIPs for Bloxd.io.',
 };
 export default function WorkshopPage() {
   return <WorkshopClient />;

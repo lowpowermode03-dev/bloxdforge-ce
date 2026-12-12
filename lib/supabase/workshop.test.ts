@@ -47,4 +47,16 @@ describe("Supabase Workshop adapter", () => {
       hash: "asset-1",
     });
   });
+
+  it("maps shader archives as downloadable ZIP assets", () => {
+    expect(toWorkshopItem(row({
+      type: "shader",
+      title: "Soft Lighting",
+      file_url: "https://cdn.example.test/soft-lighting.zip",
+      image_url: null,
+    }))).toMatchObject({
+      name: "Soft Lighting",
+      file: "https://cdn.example.test/soft-lighting.zip",
+    });
+  });
 });

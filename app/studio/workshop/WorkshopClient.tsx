@@ -41,7 +41,8 @@ import {
   ArrowDownNarrowWide,
   ArrowUpNarrowWide,
   Info,
-  Sparkles
+  Sparkles,
+  Plus
 } from "lucide-react";
 import { fuzzySearch } from "@/lib/search";
 import { clsx } from "clsx";
@@ -60,6 +61,7 @@ import SanitizationModal from "@/components/workshop/SanitizationModal";
 import { useSettingsStore } from "@/stores/useSettingsStore";
 import Dropdown from "@/components/ui/Dropdown";
 import { useInView } from "@/hooks/useInView";
+import PublishAssetModal from "@/components/workshop/PublishAssetModal";
 const PreviewModal = dynamic(() => import('@/components/workshop/PreviewModal'), {
   ssr: false,
   loading: () => null
@@ -95,6 +97,7 @@ interface TextureItem {
 interface LocalScriptItem extends ScriptItem {
     is_ai?: boolean;
 }
+type WorkshopTab = 'builds' | 'textures' | 'scripts' | 'shaders';
 type LoadingState = 'idle' | 'loading' | 'success' | 'error';
 type DateSortOrder = 'date_desc' | 'date_asc';
 type WorkshopAsset = BuildItem | TextureItem | LocalScriptItem;
@@ -153,7 +156,7 @@ const sortByDate = <T extends WorkshopAsset>(
 const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
 const toRecommendationItem = (
   item: WorkshopAsset,
-  tab: 'builds' | 'textures' | 'scripts'
+  tab: WorkshopTab
 ): RecommendationItem => {
   const buildItem = item as BuildItem;
   const textureItem = item as TextureItem;
@@ -161,12 +164,12 @@ const toRecommendationItem = (
   return {
     ...item,
     id: buildItem.url || textureItem.file || scriptItem.hash || scriptItem.title,
-    type: tab === 'builds' ? 'build' : tab === 'textures' ? 'texture' : 'script',
+    type: tab === 'builds' ? 'build' : tab === 'scripts' ? 'script' : 'texture',
   };
 };
 const getDynamicWildcardSpawnChance = (
   items: WorkshopAsset[],
-  tab: 'builds' | 'textures' | 'scripts',
+  tab: WorkshopTab,
   getRecommendationScore: (item: RecommendationItem) => number
 ): number => {
   if (items.length === 0) return 0;
@@ -255,10 +258,12 @@ function ExplorationCard({ onClick, isRevealed, children }: { onClick: () => voi
 }
 function WorkshopContent() {
   const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState<'builds' | 'textures' | 'scripts'>('builds');
+  const [activeTab, setActiveTab] = useState<WorkshopTab>('builds');
   const [builds, setBuilds] = useState<BuildItem[]>([]);
   const [textures, setTextures] = useState<TextureItem[]>([]);
   const [scripts, setScripts] = useState<LocalScriptItem[]>([]);
+  const [shaders, setShaders] = useState<TextureItem[]>([]);
+  const [showPublishModal, setShowPublishModal] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -289,7 +294,7 @@ function WorkshopContent() {
     window.addEventListener('pb-show-sanitization-warning', handler);
     return () => window.removeEventListener('pb-show-sanitization-warning', handler);
   }, []);
-  const tabs: ('builds' | 'textures' | 'scripts')[] = ['builds', 'textures', 'scripts'];
+  const tabs: WorkshopTab[] = ['builds', 'textures', 'scripts', 'shaders'];
   const currentTabIndex = tabs.indexOf(activeTab);
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -313,6 +318,7 @@ function WorkshopContent() {
   const filteredBuilds = useMemo(() => filterData(builds), [builds, filterData]);
   const filteredTextures = useMemo(() => filterData(textures), [textures, filterData]);
   const filteredScripts = useMemo(() => filterData(scripts), [scripts, filterData]);
+  const filteredShaders = useMemo(() => filterData(shaders), [shaders, filterData]);
   const { getExplorationItem, getRecommendationScore, recordSearch, calculateAuthorStats } = useRecommendationStore();
   const [usePersonalizedRanking, setUsePersonalizedRanking] = useState(true);
   const buildScoreById = useMemo(() => {
@@ -364,11 +370,13 @@ function WorkshopContent() {
     ),
     [filteredScripts, dateSortOrder, usePersonalizedRanking, scriptScoreById]
   );
+  const sortedShaders = useMemo(() => sortByDate(filteredShaders, dateSortOrder), [filteredShaders, dateSortOrder]);
   const currentData = useMemo<WorkshopAsset[]>(() => {
     if (activeTab === 'builds') return sortedBuilds;
     if (activeTab === 'textures') return sortedTextures;
-    return sortedScripts;
-  }, [activeTab, sortedBuilds, sortedTextures, sortedScripts]);
+    if (activeTab === 'scripts') return sortedScripts;
+    return sortedShaders;
+  }, [activeTab, sortedBuilds, sortedTextures, sortedScripts, sortedShaders]);
   const wildcardSpawnChance = useMemo(
     () => getDynamicWildcardSpawnChance(currentData, activeTab, getRecommendationScore),
     [activeTab, currentData, getRecommendationScore]
@@ -404,32 +412,36 @@ function WorkshopContent() {
       touchStartRef.current = null;
       touchEndRef.current = null;
   };
-  useEffect(() => {
-    const fetchAssets = async () => {
-      setLoadingState('loading');
-      try {
-        const [buildsData, texturesData, scriptsData] = await Promise.all([
-          fetchSecureData<BuildItem[]>('builds'),
-          fetchSecureData<TextureItem[]>('textures'),
-          fetchSecureData<LocalScriptItem[]>('scripts-list').catch(() => [])
-        ]);
-        const allItems: RecommendationItem[] = [
-            ...buildsData.map(b => ({ ...b, id: b.url, type: 'build' })),
-            ...texturesData.map(t => ({ ...t, id: t.file, type: 'texture' })),
-            ...scriptsData.map(s => ({ ...s, id: s.hash || s.title, type: 'script' }))
-        ];
-        calculateAuthorStats(allItems);
-        setBuilds(buildsData);
-        setTextures(texturesData);
-        setScripts(scriptsData);
-        setLoadingState('success');
-      } catch (err) {
-        console.error("Failed to load workshop assets:", err);
-        setLoadingState('error');
-      }
-    };
-    fetchAssets();
+  const loadWorkshopAssets = useCallback(async () => {
+    setLoadingState('loading');
+    try {
+      const [buildsData, texturesData, scriptsData, shadersData] = await Promise.all([
+        fetchSecureData<BuildItem[]>('builds'),
+        fetchSecureData<TextureItem[]>('textures'),
+        fetchSecureData<LocalScriptItem[]>('scripts-list').catch(() => []),
+        fetchSecureData<TextureItem[]>('shaders').catch(() => [])
+      ]);
+      const allItems: RecommendationItem[] = [
+        ...buildsData.map(b => ({ ...b, id: b.url, type: 'build' })),
+        ...texturesData.map(t => ({ ...t, id: t.file, type: 'texture' })),
+        ...scriptsData.map(s => ({ ...s, id: s.hash || s.title, type: 'script' })),
+        ...shadersData.map(shader => ({ ...shader, id: shader.file, type: 'texture' }))
+      ];
+      calculateAuthorStats(allItems);
+      setBuilds(buildsData);
+      setTextures(texturesData);
+      setScripts(scriptsData);
+      setShaders(shadersData);
+      setLoadingState('success');
+    } catch (err) {
+      console.error("Failed to load workshop assets:", err);
+      setLoadingState('error');
+    }
   }, [calculateAuthorStats]);
+  useEffect(() => { void loadWorkshopAssets(); }, [loadWorkshopAssets]);
+  useEffect(() => {
+    if (searchParams.get('publish') === '1') setShowPublishModal(true);
+  }, [searchParams]);
   useEffect(() => {
     if (loadingState !== 'success') return;
     const scriptHash = searchParams.get('script');
@@ -472,13 +484,14 @@ function WorkshopContent() {
     if (activeTab === 'builds') sourceData = builds;
     if (activeTab === 'textures') sourceData = textures;
     if (activeTab === 'scripts') sourceData = scripts;
+    if (activeTab === 'shaders') sourceData = shaders;
     sourceData.forEach(item => {
       if (item.tags && Array.isArray(item.tags)) {
         item.tags.forEach((tag: string) => uniqueTags.add(tag));
       }
     });
     return Array.from(uniqueTags).sort();
-  }, [activeTab, builds, textures, scripts]);
+  }, [activeTab, builds, textures, scripts, shaders]);
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (filterRef.current && !filterRef.current.contains(event.target as Node)) {
@@ -554,7 +567,7 @@ function WorkshopContent() {
     setWildcardItem(explorationItem as unknown as WorkshopAsset);
     setWildcardRevealed(true);
   };
-  const renderCard = (type: 'build' | 'texture' | 'script', item: WorkshopAsset) => {
+  const renderCard = (type: 'build' | 'texture' | 'script' | 'shader', item: WorkshopAsset) => {
     const isAi = item.is_ai;
     if (type === 'build') {
       const build = item as BuildItem;
@@ -729,6 +742,33 @@ function WorkshopContent() {
         </TrackedWorkshopItem>
       );
     }
+    if (type === 'shader') {
+      const shader = item as TextureItem;
+      return (
+        <TrackedWorkshopItem key={shader.file} id={shader.file}>
+          <div className="group bg-background border border-surface-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all flex flex-col min-h-[360px] h-full relative">
+            <div className="aspect-video bg-linear-to-br from-indigo-950 via-purple-950 to-black relative flex items-center justify-center border-b border-surface-border shrink-0">
+              <Sparkles className="w-12 h-12 text-fuchsia-300/60 group-hover:text-fuchsia-200 transition-colors" />
+              <span className="absolute bottom-3 right-3 rounded-full border border-white/10 bg-black/60 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/70">ZIP shader pack</span>
+            </div>
+            <div className="p-4 flex-1 flex flex-col">
+              <h3 className="font-bold text-lg text-white truncate mb-1">{shader.name}</h3>
+              <p className="text-xs text-text-muted mb-3">by <button onClick={() => handleAuthorClick(shader.author || 'Unknown')} className="text-primary hover:underline ml-1 font-semibold">{truncateAuthor(shader.author || 'Unknown')}</button></p>
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {(shader.tags || []).slice(0, 3).map(tag => <span key={tag} className="text-xs text-gray-300 bg-surface-hover border border-surface-border px-2 py-0.5 rounded-full">#{tag}</span>)}
+              </div>
+              <button
+                onClick={() => handleDownloadWithAnimation(shader.file, `${shader.name.replace(/\s+/g, '_')}.zip`, `shader-${shader.file}`)}
+                disabled={isDownloading(`shader-${shader.file}`)}
+                className={clsx("mt-auto w-full flex items-center justify-center gap-2 py-2 text-white rounded-lg font-medium text-sm border transition-colors", isDownloading(`shader-${shader.file}`) ? "bg-primary/20 border-primary/50 cursor-wait" : "bg-surface-hover hover:bg-primary border-surface-border hover:border-primary")}
+              >
+                {isDownloading(`shader-${shader.file}`) ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} Download ZIP
+              </button>
+            </div>
+          </div>
+        </TrackedWorkshopItem>
+      );
+    }
     if (type === 'script') {
       const script = item as LocalScriptItem;
       const scriptImageSrc = normalizeImageSrc(script.img);
@@ -862,9 +902,9 @@ function WorkshopContent() {
          {sortedScripts.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).map((script, idx) => {
             if (shouldShowWildcard && idx === wildcardPos?.index) {
               return (
-                <ExplorationCard 
-                  key="wildcard" 
-                  onClick={handleRevealWildcard} 
+                <ExplorationCard
+                  key="wildcard"
+                  onClick={handleRevealWildcard}
                   isRevealed={wildcardRevealed}
                 >
                    {wildcardRevealed && wildcardItem ? renderCard('script', wildcardItem) : null}
@@ -873,6 +913,13 @@ function WorkshopContent() {
             }
             return renderCard('script', script);
          })}
+      </div>
+    ),
+    shaders: loadingState === 'loading' ? (
+      <TextureSkeleton />
+    ) : (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {sortedShaders.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage).map((shader) => renderCard('shader', shader))}
       </div>
     )
   };
@@ -902,11 +949,15 @@ function WorkshopContent() {
             script={selectedScript}
           />
           {showSanitizedModal && <SanitizationModal onClose={() => setShowSanitizedModal(false)} />}
+          {showPublishModal && <PublishAssetModal onClose={() => setShowPublishModal(false)} onPublished={() => void loadWorkshopAssets()} />}
           <header className="flex items-center justify-between gap-4 flex-wrap">
             <div>
               <h1 className="text-3xl font-bold text-white">Workshop</h1>
-              <p className="text-sm text-text-subtle mt-1">Community builds, textures &amp; scripts</p>
+              <p className="text-sm text-text-subtle mt-1">Community schematics, texture packs, scripts &amp; shader ZIPs</p>
             </div>
+            <button onClick={() => setShowPublishModal(true)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary/40 bg-primary/15 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/25 transition-colors">
+              <Plus size={16} /> Publish asset
+            </button>
             <div className="hidden md:flex relative p-1 bg-background border border-surface-border rounded-xl overflow-hidden">
               <div
                 className="absolute inset-y-1 rounded-lg bg-surface-hover border border-surface-border pointer-events-none transition-transform duration-300"
@@ -929,7 +980,8 @@ function WorkshopContent() {
                   {tab === 'builds' && <Box size={16} />}
                   {tab === 'textures' && <Package size={16} />}
                   {tab === 'scripts' && <Terminal size={16} />}
-                  <span className="capitalize">{tab}</span>
+                  {tab === 'shaders' && <Sparkles size={16} />}
+                  <span>{tab === 'builds' ? 'Schematics' : tab === 'textures' ? 'Texture Packs' : tab === 'shaders' ? 'Shader ZIPs' : 'Scripts'}</span>
                 </button>
               ))}
             </div>
@@ -956,7 +1008,8 @@ function WorkshopContent() {
                 {tab === 'builds' && <Box size={16} />}
                 {tab === 'textures' && <Package size={16} />}
                 {tab === 'scripts' && <Terminal size={16} />}
-                <span className="capitalize text-xs">{tab}</span>
+                {tab === 'shaders' && <Sparkles size={16} />}
+                <span className="text-xs">{tab === 'builds' ? 'Schematics' : tab === 'textures' ? 'Texture Packs' : tab === 'shaders' ? 'Shader ZIPs' : 'Scripts'}</span>
               </button>
             ))}
           </div>

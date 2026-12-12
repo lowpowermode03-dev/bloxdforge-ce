@@ -8,7 +8,7 @@
  * with or without a database.
  */
 
-export type WorkshopAssetType = "schematic" | "texture" | "script";
+export type WorkshopAssetType = "schematic" | "texture" | "script" | "shader";
 
 export interface WorkshopAssetRow {
   id: string;
@@ -39,8 +39,8 @@ export function toWorkshopItem(row: WorkshopAssetRow) {
   if (row.type === "schematic") {
     return { ...base, url: row.file_url ?? "", img: row.image_url ?? undefined };
   }
-  if (row.type === "texture") {
+  if (row.type === "texture" || row.type === "shader") {
     return { ...base, file: row.file_url ?? "", img: row.image_url ?? undefined };
   }
-  return { ...base, title: row.title, code: row.content ?? "", hash: row.id };
+  return { ...base, title: row.title, code: row.content ?? "", hash: row.id, description: row.description ?? undefined };
 }

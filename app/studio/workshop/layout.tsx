@@ -17,7 +17,7 @@
 import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Community Workshop | PlanetBloxd',
-  description: 'Browse and download thousands of community-made schematics, texture packs, and scripts for Bloxd.io.',
+  description: 'Share and download community schematics, texture packs, scripts, and shader ZIPs for Bloxd.io.',
 };
 export default function WorkshopLayout({ children }: { children: React.ReactNode }) {
   return children;
